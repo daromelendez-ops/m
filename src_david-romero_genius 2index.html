@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Romero — Coach & Consultor Empresarial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800;1,300&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #060608;
+  --deep:    #09090f;
+  --panel:   #0c0d14;
+  --blue:    #00C2FF;
+  --blue-d:  #006b8a;
+  --glow:    rgba(0,194,255,0.15);
+  --white:   #eef2ff;
+  --gray:    #7a8099;
+  --lgray:   #4a5068;
+  --gold:    #F5C842;
+  --border:  rgba(0,194,255,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { background: var(--bg); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+/* Grain */
+body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── PROGRESS BAR ── */
+#progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--blue); z-index: 9999; width: 0; transition: width 0.1s; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 5rem;
+  background: rgba(6,6,8,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,194,255,0.06);
+  transition: background 0.3s;
+}
+nav.scrolled { background: rgba(6,6,8,0.97); }
+.nav-logo { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
+.nav-logo-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.1em; }
+.nav-logo-sub { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--blue); }
+.nav-center { display: flex; gap: 2.2rem; list-style: none; }
+.nav-center a { text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray); transition: color 0.2s; }
+.nav-center a:hover { color: var(--blue); }
+.nav-cta { background: var(--blue); color: var(--bg) !important; padding: 0.55rem 1.4rem; font-weight: 800 !important; letter-spacing: 0.12em !important; transition: all 0.2s !important; }
+.nav-cta:hover { background: #30d5ff !important; box-shadow: 0 0 20px var(--glow); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--gray); transition: all 0.2s; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 5rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,194,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,194,255,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridMove 30s linear infinite;
+}
+@keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 64px 64px; } }
+.hero-glow-l { position: absolute; top: 20%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,194,255,0.07) 0%, transparent 65%); pointer-events: none; }
+.hero-glow-r { position: absolute; top: 40%; right: 5%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,194,255,0.1) 0%, transparent 60%); pointer-events: none; }
+
+.hero-left { position: relative; z-index: 2; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase; color: var(--blue);
+  margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.8s 0.1s forwards;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--blue); }
+.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.5rem, 7.5vw, 7rem);
+  font-weight: 900; line-height: 0.92; text-transform: uppercase;
+  opacity: 0; animation: fadeUp 0.9s 0.25s forwards;
+}
+.hero-h1 em { font-style: normal; color: var(--blue); text-shadow: 0 0 60px rgba(0,194,255,0.3); }
+.hero-sub {
+  margin-top: 2rem; font-size: 1.05rem; font-weight: 300; color: var(--gray);
+  line-height: 1.78; max-width: 480px;
+  opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+}
+.hero-sub strong { color: var(--white); font-weight: 600; }
+.hero-btns {
+  display: flex; gap: 1rem; margin-top: 2.8rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.9s 0.55s forwards;
+}
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 3.5rem;
+  opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  padding-top: 2.5rem; border-top: 1px solid var(--border);
+}
+.hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--blue); line-height: 1; }
+.hero-stat-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem; }
+
+/* Hero right - visual card */
+.hero-right { position: relative; z-index: 2; display: flex; justify-content: flex-end; align-items: center; opacity: 0; animation: fadeUp 1s 0.6s forwards; }
+.hero-card {
+  width: 100%; max-width: 420px;
+  background: rgba(12,13,20,0.9); border: 1px solid rgba(0,194,255,0.18);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+}
+.hero-card-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.5rem; }
+.hero-card-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,194,255,0.2), rgba(0,194,255,0.05));
+  border: 2px solid rgba(0,194,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin-bottom: 1.2rem;
+}
+.hero-card-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 0.2rem; }
+.hero-card-title { font-size: 0.8rem; color: var(--gray); font-weight: 300; margin-bottom: 1.8rem; }
+.hero-card-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+.hero-card-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.hero-card-row:last-child { border: none; }
+.hero-card-row-label { font-size: 0.78rem; color: var(--gray); font-weight: 300; }
+.hero-card-row-val { font-size: 0.78rem; font-weight: 700; color: var(--blue); }
+.hero-card-row-val.green { color: #40c97a; }
+.hero-card-cta {
+  margin-top: 1.5rem; width: 100%;
+  background: rgba(0,194,255,0.08); border: 1px solid var(--blue);
+  color: var(--blue); font-family: 'Barlow', sans-serif;
+  font-weight: 700; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 0.85rem; cursor: pointer; transition: all 0.25s;
+}
+.hero-card-cta:hover { background: var(--blue); color: var(--bg); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── BUTTONS ── */
+.btn-p {
+  background: var(--blue); color: var(--bg);
+  font-family: 'Barlow', sans-serif; font-weight: 800;
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 1rem 2.2rem; border: none; cursor: pointer; transition: all 0.25s;
+}
+.btn-p:hover { background: #30d5ff; box-shadow: 0 0 30px rgba(0,194,255,0.45); transform: translateY(-2px); }
+.btn-s {
+  background: transparent; color: var(--white);
+  font-family: 'Barlow', sans-serif; font-weight: 600;
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 1rem 2.2rem; border: 1px solid rgba(240,244,255,0.18); cursor: pointer; transition: all 0.25s;
+}
+.btn-s:hover { border-color: var(--blue); color: var(--blue); background: rgba(0,194,255,0.05); }
+
+/* ── SHARED ── */
+section { padding: 7rem 5rem; }
+.label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase; color: var(--blue);
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.label::before { content: ''; display: block; width: 26px; height: 1px; background: var(--blue); }
+.big-title {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(2.8rem, 5vw, 5rem); line-height: 0.93; text-transform: uppercase;
+}
+.big-title em { font-style: normal; color: var(--blue); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s, transform 0.75s; }
+.reveal.on { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow: hidden;
+  background: rgba(0,194,255,0.04);
+  border-top: 1px solid rgba(0,194,255,0.08);
+  border-bottom: 1px solid rgba(0,194,255,0.08);
+  padding: 1rem 0;
+}
+.marquee-track { display: flex; gap: 0; white-space: nowrap; animation: marqueeScroll 25s linear infinite; }
+.marquee-item {
+  flex-shrink: 0; padding: 0 2rem;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--lgray);
+  display: flex; align-items: center; gap: 2rem;
+}
+.marquee-item span { color: var(--blue); font-size: 0.5rem; }
+@keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ── PRODUCTS ── */
+.products-section { background: var(--deep); padding: 7rem 5rem; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 4rem; }
+.product-card {
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(0,194,255,0.12);
+  background: var(--panel);
+  padding: 3.5rem 3rem;
+  transition: all 0.4s;
+  cursor: pointer;
+  text-decoration: none; display: block; color: inherit;
+}
+.product-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.product-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(0,194,255,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.product-card:hover { border-color: rgba(0,194,255,0.35); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,194,255,0.06); }
+.product-card:hover::before, .product-card:hover::after { opacity: 1; }
+.product-card.featured { border-color: rgba(0,194,255,0.3); background: rgba(0,194,255,0.04); }
+.product-card.featured::before { opacity: 1; }
+.product-badge {
+  display: inline-block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--bg); background: var(--blue); padding: 0.3rem 0.9rem; margin-bottom: 2rem;
+}
+.product-icon { font-size: 3rem; margin-bottom: 1.8rem; position: relative; z-index: 1; }
+.product-num {
+  position: absolute; top: 2rem; right: 2rem;
+  font-family: 'Bebas Neue', sans-serif; font-size: 6rem; line-height: 1;
+  color: rgba(0,194,255,0.06); pointer-events: none;
+}
+.product-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem; text-transform: uppercase; line-height: 1; margin-bottom: 1rem; position: relative; z-index: 1; }
+.product-tagline { font-size: 0.88rem; color: var(--blue); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2rem; position: relative; z-index: 1; }
+.product-desc { font-size: 0.92rem; color: var(--gray); line-height: 1.75; font-weight: 300; margin-bottom: 2rem; position: relative; z-index: 1; }
+.product-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+.product-features li { font-size: 0.83rem; color: var(--gray); font-weight: 300; display: flex; align-items: center; gap: 0.7rem; }
+.product-features li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+.product-cta {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--blue); position: relative; z-index: 1;
+  transition: gap 0.2s;
+}
+.product-cta::after { content: '→'; transition: transform 0.2s; }
+.product-card:hover .product-cta { gap: 1rem; }
+.product-card:hover .product-cta::after { transform: translateX(4px); }
+
+/* ── ABOUT ── */
+.about-section { background: var(--bg); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 7rem; align-items: center; margin-top: 4rem; }
+.about-visual { position: relative; }
+.about-photo-wrap {
+  position: relative;
+  background: linear-gradient(145deg, #0a1220, #060810);
+  border: 1px solid rgba(0,194,255,0.15);
+  aspect-ratio: 4/5;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.about-photo-wrap::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 50%; background: linear-gradient(to top, rgba(0,194,255,0.05), transparent);
+}
+.about-photo-placeholder { font-size: 8rem; filter: grayscale(0.3); }
+.about-badge {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--blue); color: var(--bg);
+  padding: 1.5rem; text-align: center;
+  box-shadow: 0 10px 40px rgba(0,194,255,0.3);
+}
+.about-badge-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; line-height: 1; }
+.about-badge-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.about-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--bg); background: var(--blue); padding: 0.3rem 0.9rem; margin-bottom: 1.5rem; }
+.about-quote {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem); text-transform: uppercase; line-height: 1.1;
+  margin-bottom: 1.8rem; color: var(--white);
+}
+.about-quote em { font-style: normal; color: var(--blue); }
+.about-bio { font-size: 0.95rem; color: var(--gray); line-height: 1.8; font-weight: 300; }
+.about-bio p { margin-bottom: 1rem; }
+.about-bio strong { color: var(--white); font-weight: 600; }
+.about-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.about-cred { padding: 1.2rem; background: var(--panel); border: 1px solid rgba(255,255,255,0.05); }
+.about-cred-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.about-cred-title { font-size: 0.78rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+.about-cred-sub { font-size: 0.72rem; color: var(--gray); font-weight: 300; }
+
+/* ── METHOD ── */
+.method-section { background: var(--deep); }
+.method-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 5rem; }
+.method-intro p { font-size: 1rem; color: var(--gray); line-height: 1.8; font-weight: 300; }
+.method-intro strong { color: var(--white); font-weight: 600; }
+.method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.method-step {
+  position: relative; padding: 2.5rem 2rem;
+  background: var(--panel); border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+.method-step::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.method-step:hover::before { transform: scaleX(1); }
+.method-step:hover { border-color: rgba(0,194,255,0.2); background: rgba(0,194,255,0.03); }
+.method-step-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 5rem; line-height: 1;
+  color: rgba(0,194,255,0.08); margin-bottom: 0.5rem;
+}
+.method-step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.method-step-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; margin-bottom: 0.7rem; }
+.method-step-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.65; font-weight: 300; }
+.method-connector {
+  display: none; /* mobile hide */
+}
+
+/* ── RESULTS ── */
+.results-section { background: var(--bg); }
+.results-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 4rem; }
+.result-stat { background: var(--bg); padding: 3rem 2rem; text-align: center; transition: background 0.3s; }
+.result-stat:hover { background: rgba(0,194,255,0.03); }
+.result-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--blue); line-height: 1; }
+.result-stat-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 0.5rem; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+.testimonial-card {
+  padding: 2.5rem 2rem; background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.3s;
+  position: relative;
+}
+.testimonial-card:hover { border-color: rgba(0,194,255,0.2); }
+.testimonial-card::before { content: '"'; position: absolute; top: 1rem; left: 1.5rem; font-size: 4rem; font-family: Georgia, serif; color: rgba(0,194,255,0.12); line-height: 1; }
+.testimonial-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.testimonial-text { font-size: 0.88rem; color: var(--gray); line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 1.8rem; }
+.testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+.testimonial-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,194,255,0.12); border: 1px solid rgba(0,194,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.testimonial-name { font-size: 0.8rem; font-weight: 700; }
+.testimonial-role { font-size: 0.7rem; color: var(--gray); font-weight: 300; }
+
+/* ── QUOTE BAR ── */
+.quote-bar { background: var(--blue); padding: 4rem 5rem; text-align: center; }
+.quote-bar blockquote { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3.5vw, 2.8rem); text-transform: uppercase; color: var(--bg); line-height: 1.1; max-width: 900px; margin: 0 auto; }
+.quote-bar cite { display: block; font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(0,0,0,0.45); margin-top: 1rem; }
+
+/* ── CTA SECTION ── */
+.cta-section { background: var(--deep); }
+.cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.cta-left .big-title { max-width: 500px; }
+.cta-sub { font-size: 1rem; color: var(--gray); line-height: 1.78; font-weight: 300; margin-top: 1.5rem; max-width: 440px; }
+.cta-sub strong { color: var(--white); font-weight: 600; }
+.cta-items { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+.cta-item { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; background: var(--panel); border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.25s; }
+.cta-item:hover { border-color: rgba(0,194,255,0.2); }
+.cta-item-icon { font-size: 1.3rem; flex-shrink: 0; }
+.cta-item-text h4 { font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+.cta-item-text p { font-size: 0.78rem; color: var(--gray); font-weight: 300; }
+
+/* Contact Form */
+.contact-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.finput {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(0,194,255,0.12);
+  color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+  padding: 0.95rem 1.1rem; outline: none; width: 100%; transition: all 0.2s;
+}
+.finput:focus { border-color: var(--blue); background: rgba(0,194,255,0.04); box-shadow: 0 0 0 3px rgba(0,194,255,0.08); }
+.finput::placeholder { color: var(--lgray); }
+select.finput { appearance: none; cursor: pointer; }
+textarea.finput { resize: vertical; min-height: 100px; }
+.fsend {
+  width: 100%; background: var(--blue); color: var(--bg);
+  font-family: 'Barlow', sans-serif; font-weight: 800; font-size: 0.82rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 1.1rem; border: none; cursor: pointer; transition: all 0.25s;
+}
+.fsend:hover { background: #30d5ff; box-shadow: 0 0 30px rgba(0,194,255,0.4); }
+.form-note { font-size: 0.7rem; color: var(--lgray); }
+
+/* ── FOOTER ── */
+footer { background: var(--deep); border-top: 1px solid rgba(0,194,255,0.07); padding: 5rem 5rem 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.footer-brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+.footer-brand-name span { color: var(--blue); }
+.footer-brand-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.2rem; }
+.footer-brand-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.7; font-weight: 300; max-width: 260px; }
+.footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+.footer-social-btn { width: 34px; height: 34px; background: rgba(0,194,255,0.06); border: 1px solid rgba(0,194,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+.footer-social-btn:hover { background: var(--blue); border-color: var(--blue); }
+.footer-col h4 { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.3rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul a { text-decoration: none; font-size: 0.82rem; color: var(--gray); font-weight: 300; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+.footer-bottom p { font-size: 0.72rem; color: var(--lgray); }
+.footer-bottom span { font-size: 0.72rem; color: var(--blue); }
+
+/* ── WA FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 400;
+  width: 56px; height: 56px; border-radius: 50%; background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  animation: waPulse 2.5s infinite;
+}
+.wa-float:hover { transform: scale(1.1); animation: none; box-shadow: 0 6px 30px rgba(37,211,102,0.65); }
+@keyframes waPulse { 0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 4px 40px rgba(37,211,102,0.75); } }
+
+/* ── LANG TOGGLE ── */
+.nav-right { display: flex; align-items: center; gap: 1.2rem; }
+.lang-toggle { display: flex; align-items: center; gap: 0.3rem; }
+.lang-btn { background: transparent; border: none; cursor: pointer; font-family: 'Barlow', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; color: var(--lgray); padding: 0.2rem 0.35rem; transition: color 0.2s; }
+.lang-btn.active { color: var(--blue); }
+.lang-btn:hover { color: var(--white); }
+.lang-sep { font-size: 0.6rem; color: var(--lgray); opacity: 0.4; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  nav { padding: 1rem 2rem; }
+  .nav-center { gap: 1.5rem; }
+  .hero { padding: 7rem 3rem 4rem; }
+  section { padding: 5rem 3rem; }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-center { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+  .hero-right { justify-content: center; }
+  .hero-h1 { font-size: clamp(3rem, 10vw, 5rem); }
+  .hero-stats { gap: 2rem; }
+  section { padding: 4rem 1.5rem; }
+  .products-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .method-steps { grid-template-columns: 1fr 1fr; }
+  .results-stats { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .cta-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .quote-bar { padding: 3rem 1.5rem; }
+  .method-intro { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+  .hero-btns { flex-direction: column; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .method-steps { grid-template-columns: 1fr; }
+  .results-stats { grid-template-columns: 1fr 1fr; }
+  .about-creds { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-name">David Romero</div>
+    <div class="nav-logo-sub" data-i18n="nav.sub">Coach & Consultor Empresarial</div>
+  </div>
+  <ul class="nav-center">
+    <li><a href="#metodologia" data-i18n="nav.link1">Metodología</a></li>
+    <li><a href="#productos" data-i18n="nav.link2">Programas</a></li>
+    <li><a href="#sobre-mi" data-i18n="nav.link3">Sobre Mí</a></li>
+    <li><a href="#resultados" data-i18n="nav.link4">Resultados</a></li>
+    <li><a href="#contacto" class="nav-cta" data-i18n="nav.cta">Agendar Sesión</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow-l"></div>
+  <div class="hero-glow-r"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">Coach & Consultor Empresarial · Colombia & Internacional</div>
+    <h1 class="hero-h1" data-i18n-html="hero.h1">
+      El liderazgo<br>
+      no se improvisa.<br>
+      <em>Se construye.</em>
+    </h1>
+    <p class="hero-sub" data-i18n-html="hero.sub">
+      Trabajo con líderes y empresas que quieren <strong>resultados reales</strong> — no teoría. Dos sistemas probados: <strong>desarrollo del genio interior</strong> y <strong>estructura empresarial</strong> que funciona sin ti en el centro de todo.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})" data-i18n="hero.btn1">Ver Mis Programas</button>
+      <button class="btn-s" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})" data-i18n="hero.btn2">Agendar Diagnóstico</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" data-count="24">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat1">Características del Genio</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="100">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat2">Empresas Asesoradas</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="10">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat3">Años de Experiencia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-label">📊 Estado de tu empresa ahora mismo</div>
+      <div class="hero-card-avatar">👤</div>
+      <div class="hero-card-name">David Romero</div>
+      <div class="hero-card-title">Coach & Consultor Empresarial · mundodegenios.cr</div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-row">
+        <span class="hero-card-row-label">Roles y responsabilidades</span>
+        <span class="hero-card-row-val">¿Claros?</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="hero-card-row-label">Procesos documentados</span>
+        <span class="hero-card-row-val">¿Sí?</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="hero-card-row-label">Dependencia del dueño</span>
+        <span class="hero-card-row-val">¿Baja?</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="hero-card-row-label">Liderazgo del equipo</span>
+        <span class="hero-card-row-val">¿Desarrollado?</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="hero-card-row-label">Listo para escalar</span>
+        <span class="hero-card-row-val green">← Aquí llegamos</span>
+      </div>
+      <button class="hero-card-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})" data-i18n="hero.card.cta">Quiero llegar ahí →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Coaching 1:1 <span>◆</span></div>
+    <div class="marquee-item">Consultoría Empresarial <span>◆</span></div>
+    <div class="marquee-item">Las 24 Características del Genio <span>◆</span></div>
+    <div class="marquee-item">Auditoría Organizacional <span>◆</span></div>
+    <div class="marquee-item">Manuales de Puesto <span>◆</span></div>
+    <div class="marquee-item">Liderazgo de Alto Rendimiento <span>◆</span></div>
+    <div class="marquee-item">Conferencias Empresariales <span>◆</span></div>
+    <div class="marquee-item">Colombia & Internacional <span>◆</span></div>
+    <div class="marquee-item">Coaching 1:1 <span>◆</span></div>
+    <div class="marquee-item">Consultoría Empresarial <span>◆</span></div>
+    <div class="marquee-item">Las 24 Características del Genio <span>◆</span></div>
+    <div class="marquee-item">Auditoría Organizacional <span>◆</span></div>
+    <div class="marquee-item">Manuales de Puesto <span>◆</span></div>
+    <div class="marquee-item">Liderazgo de Alto Rendimiento <span>◆</span></div>
+    <div class="marquee-item">Conferencias Empresariales <span>◆</span></div>
+    <div class="marquee-item">Colombia & Internacional <span>◆</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productos">
+  <div class="label reveal" data-i18n="products.label">Mis Programas</div>
+  <h2 class="big-title reveal" data-i18n-html="products.title">Dos caminos.<br>Un solo <em>objetivo</em>:<br>Tu nivel máximo.</h2>
+
+  <div class="products-grid">
+    <a class="product-card featured reveal reveal-delay-1" href="genius-inc.html">
+      <div class="product-num">01</div>
+      <div class="product-badge">⭐ Programa Flagship</div>
+      <div class="product-icon">🧠</div>
+      <div class="product-name">Genius Inc</div>
+      <div class="product-tagline" data-i18n="products.p1.tagline">Desarrolla las 24 características del genio</div>
+      <div class="product-desc">
+        ¿Sabías que los grandes genios del mundo comparten 24 características comunes? Y todas son desarrollables. Este programa transforma la forma en que piensas, lideras y ejecutas — basado en la metodología del Dr. Alfred Barrios.
+      </div>
+      <ul class="product-features">
+        <li>Las 24 características trabajadas en profundidad</li>
+        <li>Coaching 1:1 o grupal, online y presencial</li>
+        <li>Conferencias para equipos y empresas</li>
+        <li>Plan de acción personalizado por característica</li>
+        <li>PDF gratuito de las 24 características</li>
+      </ul>
+      <div class="product-cta" data-i18n="products.p1.cta">Explorar Genius Inc</div>
+    </a>
+
+    <a class="product-card reveal reveal-delay-2" href="coaching-empresarial.html">
+      <div class="product-num">02</div>
+      <div class="product-icon">🏢</div>
+      <div class="product-name">Consultoría Empresarial</div>
+      <div class="product-tagline" data-i18n="products.p2.tagline">Estructura, claridad y sistemas que escalan</div>
+      <div class="product-desc">
+        Tu empresa no puede depender de que tú estés presente. Diagnosticamos exactamente qué está frenando el crecimiento y construimos el sistema organizacional que te libera para liderar, no apagar incendios.
+      </div>
+      <ul class="product-features">
+        <li>Diagnóstico completo de 82 preguntas</li>
+        <li>Organigrama funcional con roles claros</li>
+        <li>Manuales de puesto ("Hats") para cada rol</li>
+        <li>Simplificación de procesos y eliminación del Dev-T</li>
+        <li>Garantía de satisfacción tras primeras 2 sesiones</li>
+      </ul>
+      <div class="product-cta" data-i18n="products.p2.cta">Ver Consultoría</div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="sobre-mi">
+  <div class="label reveal" data-i18n="about.label">Sobre David Romero</div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-photo-wrap">
+        <div class="about-photo-placeholder">👤</div>
+        <div class="about-badge">
+          <div class="about-badge-num">10+</div>
+          <div class="about-badge-label">Años</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="about-tag" data-i18n="about.tag">Mi Historia</div>
+      <div class="about-quote">
+        "No vine a darte teoría.<br>Vine a <em>transformar</em><br>tu resultado."
+      </div>
+      <div class="about-bio">
+        <p>Soy David Romero, coach y consultor empresarial colombiano con más de <strong>10 años trabajando</strong> con líderes, equipos y empresas en Latinoamérica y Estados Unidos.</p>
+        <p>Trabajo en la intersección entre <strong>el desarrollo humano y la estructura organizacional</strong>. Porque no sirve tener una empresa bien organizada si los líderes que la dirigen no están en su mejor versión. Y tampoco sirve tener un líder excepcional operando dentro de un sistema roto.</p>
+        <p>Por eso creé dos programas complementarios: <strong>Genius Inc</strong> para el desarrollo del líder, y la <strong>Consultoría Empresarial</strong> para la estructura del negocio. Juntos, son la transformación completa.</p>
+      </div>
+      <div class="about-creds">
+        <div class="about-cred">
+          <div class="about-cred-icon">🎯</div>
+          <div class="about-cred-title">Metodología Genius</div>
+          <div class="about-cred-sub">Basada en Dr. Alfred Barrios · Bob Duggan</div>
+        </div>
+        <div class="about-cred">
+          <div class="about-cred-icon">🌎</div>
+          <div class="about-cred-title">Alcance Internacional</div>
+          <div class="about-cred-sub">Colombia, Costa Rica, USA y más</div>
+        </div>
+        <div class="about-cred">
+          <div class="about-cred-icon">🏆</div>
+          <div class="about-cred-title">+100 Empresas</div>
+          <div class="about-cred-sub">PYMEs, startups y corporativas</div>
+        </div>
+        <div class="about-cred">
+          <div class="about-cred-icon">💡</div>
+          <div class="about-cred-title">2 Programas Únicos</div>
+          <div class="about-cred-sub">Genius Inc + Consultoría Empresarial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method-section" id="metodologia">
+  <div class="label reveal" data-i18n="method.label">Metodología</div>
+  <h2 class="big-title reveal" style="max-width:600px" data-i18n-html="method.title">Cómo trabajo<br>contigo y tu <em>empresa</em></h2>
+
+  <div class="method-intro reveal" style="margin-top:3rem">
+    <p>Todo empieza con entender exactamente <strong>dónde estás ahora</strong> y a dónde quieres llegar. Sin suposiciones, sin recetas genéricas.</p>
+    <p>Mi proceso es <strong>directo, honesto y orientado a resultados medibles</strong>. No vendemos humo. Entregamos documentos, sistemas y transformación real que puedes ver y medir.</p>
+  </div>
+
+  <div class="method-steps">
+    <div class="method-step reveal reveal-delay-1">
+      <div class="method-step-num">01</div>
+      <div class="method-step-icon">🔍</div>
+      <div class="method-step-title" data-i18n="method.s1.title">Diagnóstico</div>
+      <div class="method-step-desc">Entendemos en profundidad la situación actual: el líder, el equipo, los procesos, los cuellos de botella. Sin filtros.</div>
+    </div>
+    <div class="method-step reveal reveal-delay-2">
+      <div class="method-step-num">02</div>
+      <div class="method-step-icon">🎯</div>
+      <div class="method-step-title" data-i18n="method.s2.title">Plan Personalizado</div>
+      <div class="method-step-desc">Diseñamos el camino exacto, con objetivos claros, plazos y métricas. Nada genérico, todo específico para ti.</div>
+    </div>
+    <div class="method-step reveal reveal-delay-3">
+      <div class="method-step-num">03</div>
+      <div class="method-step-icon">⚡</div>
+      <div class="method-step-title" data-i18n="method.s3.title">Implementación</div>
+      <div class="method-step-desc">Ejecutamos juntos. No solo entrego documentos — acompaño la implementación hasta que el sistema funciona.</div>
+    </div>
+    <div class="method-step reveal reveal-delay-4">
+      <div class="method-step-num">04</div>
+      <div class="method-step-icon">📈</div>
+      <div class="method-step-title" data-i18n="method.s4.title">Resultados Medibles</div>
+      <div class="method-step-desc">Medimos el impacto real. Procesos más eficientes, líderes más capaces, empresas que escalan sin colapsar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section" id="resultados">
+  <div class="label reveal" data-i18n="results.label">Resultados</div>
+  <h2 class="big-title reveal" data-i18n-html="results.title">Números que<br>hablan por <em>sí solos</em></h2>
+
+  <div class="results-stats reveal">
+    <div class="result-stat">
+      <div class="result-stat-num" data-count="24">0</div>
+      <div class="result-stat-label" data-i18n="results.stat1">Características del Genio Mapeadas</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-num" data-count="100">0</div>
+      <div class="result-stat-label" data-i18n="results.stat2">Empresas Transformadas</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-num" data-count="82">0</div>
+      <div class="result-stat-label" data-i18n="results.stat3">Preguntas del Diagnóstico</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-num" data-count="98">0</div>
+      <div class="result-stat-label" data-i18n="results.stat4">% Satisfacción de Clientes</div>
+    </div>
+  </div>
+
+  <div class="testimonials-grid" style="margin-top:4rem">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Antes todo dependía de mí. Después de la consultoría, el equipo sabe exactamente qué hacer. Ahora puedo enfocarme en crecer, no en apagar incendios."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👨‍💼</div>
+        <div>
+          <div class="testimonial-name">Empresario PYME</div>
+          <div class="testimonial-role">Sector Servicios · Colombia</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"El programa Genius Inc me cambió cómo veo el liderazgo. Ahora entiendo qué características me faltaban y tengo un plan claro para desarrollarlas."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👩‍💼</div>
+        <div>
+          <div class="testimonial-name">Directora Comercial</div>
+          <div class="testimonial-role">Empresa Tecnológica · Bogotá</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"La auditoría nos mostró exactamente qué estaba mal. El plan de acción fue inmediato y los resultados visibles en las primeras semanas."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👨‍🔧</div>
+        <div>
+          <div class="testimonial-name">Gerente General</div>
+          <div class="testimonial-role">Constructora · Medellín</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAR -->
+<div class="quote-bar">
+  <blockquote data-i18n="quote.text">"La mayoría tiene la idea equivocada de que los genios nacen, no se hacen. Los resultados extraordinarios son el producto de hábitos y características desarrolladas."</blockquote>
+  <cite data-i18n="quote.cite">— David Romero · Coach & Consultor Empresarial</cite>
+</div>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="label reveal" data-i18n="cta.label">¿Listo para Empezar?</div>
+      <h2 class="big-title reveal" data-i18n-html="cta.title">Agenda tu<br>sesión de<br><em>diagnóstico</em></h2>
+      <p class="cta-sub reveal" data-i18n-html="cta.sub">Primera conversación <strong>sin costo</strong>. En 30 minutos identificamos exactamente qué programa necesitas y cuál es el primer paso.</p>
+      <div class="cta-items reveal">
+        <div class="cta-item">
+          <div class="cta-item-icon">💬</div>
+          <div class="cta-item-text">
+            <h4 data-i18n="cta.item1.h">WhatsApp Directo</h4>
+            <p data-i18n="cta.item1.p">Respuesta en menos de 2 horas hábiles</p>
+          </div>
+        </div>
+        <div class="cta-item">
+          <div class="cta-item-icon">🌐</div>
+          <div class="cta-item-text">
+            <h4 data-i18n="cta.item2.h">Online o Presencial</h4>
+            <p data-i18n="cta.item2.p">Videollamada · Bogotá · Costa Rica · Internacional</p>
+          </div>
+        </div>
+        <div class="cta-item">
+          <div class="cta-item-icon">✅</div>
+          <div class="cta-item-text">
+            <h4 data-i18n="cta.item3.h">Garantía de Satisfacción</h4>
+            <p data-i18n="cta.item3.p">Devolución si no ves resultados en las primeras 2 sesiones</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <form class="contact-form" onsubmit="return false">
+        <div class="form-row">
+          <input class="finput" type="text" placeholder="Nombre completo *">
+          <input class="finput" type="text" placeholder="Empresa / Organización">
+        </div>
+        <div class="form-row">
+          <input class="finput" type="email" placeholder="Email *">
+          <input class="finput" type="tel" placeholder="WhatsApp / Teléfono *">
+        </div>
+        <select class="finput">
+          <option value="">¿Qué necesitas ahora? *</option>
+          <option>Genius Inc – Desarrollo personal / liderazgo</option>
+          <option>Consultoría Empresarial – Estructura y procesos</option>
+          <option>Combo completo – Liderazgo + Empresa</option>
+          <option>Conferencia para mi equipo</option>
+          <option>No sé por dónde empezar</option>
+        </select>
+        <select class="finput">
+          <option value="">Tamaño de la empresa</option>
+          <option>Solo yo (emprendedor)</option>
+          <option>2 – 10 personas</option>
+          <option>11 – 30 personas</option>
+          <option>31 – 80 personas</option>
+          <option>Más de 80 personas</option>
+        </select>
+        <textarea class="finput" placeholder="Cuéntame brevemente: ¿cuál es tu mayor desafío hoy?"></textarea>
+        <button class="fsend" type="submit" data-i18n="cta.form.btn">Enviar y Agendar Diagnóstico →</button>
+        <p class="form-note" data-i18n="cta.form.note">Sin spam. Confidencialidad garantizada. Primera sesión sin costo.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">David <span>Romero</span></div>
+      <div class="footer-brand-tag">Coach & Consultor Empresarial</div>
+      <p class="footer-brand-desc">Transformando líderes y empresas en Colombia y el mundo. Dos programas, un objetivo: tu máximo nivel.</p>
+      <div class="footer-social">
+        <div class="footer-social-btn">in</div>
+        <div class="footer-social-btn">ig</div>
+        <div class="footer-social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Programas</h4>
+      <ul>
+        <li><a href="genius-inc.html">Genius Inc</a></li>
+        <li><a href="coaching-empresarial.html">Consultoría Empresarial</a></li>
+        <li><a href="genius-inc.html#servicios">Coaching 1:1</a></li>
+        <li><a href="genius-inc.html#servicios">Conferencias</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <ul>
+        <li><a href="genius-inc.html#pdf">PDF Gratis – Las 24</a></li>
+        <li><a href="genius-inc.html#caracteristicas">Las 24 Características</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Videos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573000000000">WhatsApp</a></li>
+        <li><a href="#">daromelendez@gmail.com</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 David Romero · Coach & Consultor Empresarial · Todos los derechos reservados</p>
+    <span>mundodegenios.cr · Genius Inc</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573000000000" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('nav').classList.toggle('scrolled', h.scrollTop > 50);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+function animateCount(el) {
+  const target = parseInt(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1500;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Form submit
+document.querySelector('.contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.fsend');
+  btn.textContent = currentLang === 'en' ? '✓ Sent — We\'ll reach out shortly' : '✓ Enviado — Te contactamos pronto';
+  btn.style.background = '#40c97a';
+});
+
+// ── i18n ──
+const t = {
+  es: {
+    'nav.sub':'Coach & Consultor Empresarial',
+    'nav.link1':'Metodología','nav.link2':'Programas','nav.link3':'Sobre Mí','nav.link4':'Resultados','nav.cta':'Agendar Sesión',
+    'hero.eyebrow':'Coach & Consultor Empresarial · Colombia & Internacional',
+    'hero.h1':'No naciste Genio.<br>Te conviertes<br><em>en uno.</em>',
+    'hero.sub':'Sus métodos de ayer no resuelven los problemas de hoy. Dos sistemas de transformación: <strong>desbloquea el genio interior</strong> y construye la <strong>estructura empresarial</strong> que escala sin ti en el centro.',
+    'hero.btn1':'Ver Mis Programas','hero.btn2':'Obtén tu Diagnóstico Gratis',
+    'hero.stat1':'Características del Genio','hero.stat2':'Empresas Transformadas','hero.stat3':'Años de Experiencia',
+    'hero.card.cta':'Quiero llegar ahí →',
+    'products.label':'Mis Programas',
+    'products.title':'Dos caminos.<br>Un solo <em>objetivo</em>:<br>Tu nivel máximo.',
+    'products.p1.tagline':'Un sistema de 24 rasgos para liderar la disrupción',
+    'products.p1.cta':'Explorar Genius Inc',
+    'products.p2.tagline':'Estructura, claridad y sistemas que escalan',
+    'products.p2.cta':'Ver Consultoría',
+    'about.label':'Sobre David Romero','about.tag':'Mi Historia',
+    'method.label':'Metodología',
+    'method.title':'Cómo trabajo<br>contigo y tu <em>empresa</em>',
+    'method.s1.title':'Diagnóstico','method.s2.title':'Plan Personalizado',
+    'method.s3.title':'Implementación','method.s4.title':'Resultados Medibles',
+    'results.label':'Resultados',
+    'results.title':'Números que<br>hablan por <em>sí solos</em>',
+    'results.stat1':'Características del Genio Mapeadas','results.stat2':'Empresas Transformadas',
+    'results.stat3':'Preguntas del Diagnóstico','results.stat4':'% Satisfacción de Clientes',
+    'quote.text':'"Los genios no nacen — se construyen. Los resultados extraordinarios son el producto de 24 rasgos que cualquiera puede desarrollar."',
+    'quote.cite':'— David Romero · Coach & Consultor Empresarial',
+    'cta.label':'¿Listo para Empezar?',
+    'cta.title':'Obtén tu<br>Diagnóstico<br><em>de Genio Gratis</em>',
+    'cta.sub':'Primera conversación <strong>sin costo</strong>. En 30 minutos descubrimos exactamente qué rasgos del genio necesitas activar y cuál es tu primer paso.',
+    'cta.item1.h':'WhatsApp Directo','cta.item1.p':'Respuesta en menos de 2 horas hábiles',
+    'cta.item2.h':'Online o Presencial','cta.item2.p':'Videollamada · Bogotá · Costa Rica · Internacional',
+    'cta.item3.h':'Garantía de Satisfacción','cta.item3.p':'Devolución si no ves resultados en las primeras 2 sesiones',
+    'cta.form.btn':'Obtén tu Diagnóstico de Genio Gratis →',
+    'cta.form.note':'Sin spam. Confidencialidad garantizada. Primera sesión sin costo.',
+  },
+  en: {
+    'nav.sub':'Business Coach & Consultant',
+    'nav.link1':'Methodology','nav.link2':'Programs','nav.link3':'About Me','nav.link4':'Results','nav.cta':'Book a Session',
+    'hero.eyebrow':'Business Coach & Consultant · Colombia & International',
+    'hero.h1':'The Genius OS:<br>Outperform<br><em>the Future.</em>',
+    'hero.sub':'Your leadership is outdated for the AI era. Two proven systems: <strong>activate your inner genius</strong> and build a <strong>business structure</strong> that scales without you at the center of everything.',
+    'hero.btn1':'View My Programs','hero.btn2':'Download the ROI of Genius PDF',
+    'hero.stat1':'Genius Characteristics','hero.stat2':'Companies Transformed','hero.stat3':'Years of Experience',
+    'hero.card.cta':'I want to get there →',
+    'products.label':'My Programs',
+    'products.title':'Two paths.<br>One single <em>goal</em>:<br>Your highest level.',
+    'products.p1.tagline':'A 24-point cognitive framework for peak performance',
+    'products.p1.cta':'Explore Genius Inc',
+    'products.p2.tagline':'Structure, clarity and systems built to scale',
+    'products.p2.cta':'View Consulting',
+    'about.label':'About David Romero','about.tag':'My Story',
+    'method.label':'Methodology',
+    'method.title':'How I work<br>with you and your <em>business</em>',
+    'method.s1.title':'Diagnostic','method.s2.title':'Custom Plan',
+    'method.s3.title':'Implementation','method.s4.title':'Measurable Results',
+    'results.label':'Results',
+    'results.title':'Numbers that<br>speak for <em>themselves</em>',
+    'results.stat1':'Genius Characteristics Mapped','results.stat2':'Companies Transformed',
+    'results.stat3':'Diagnostic Questions','results.stat4':'% Client Satisfaction',
+    'quote.text':'"Geniuses are not born — they are built. Extraordinary results are the product of 24 traits that anyone can develop."',
+    'quote.cite':'— David Romero · Business Coach & Consultant',
+    'cta.label':'Ready to Outperform?',
+    'cta.title':'Download the<br>ROI of Genius<br><em>PDF</em>',
+    'cta.sub':'First conversation <strong>at no cost</strong>. In 30 minutes we identify exactly which genius traits you need to activate and what your first step is.',
+    'cta.item1.h':'WhatsApp Direct','cta.item1.p':'Response within 2 business hours',
+    'cta.item2.h':'Online or In-Person','cta.item2.p':'Video call · Bogotá · Costa Rica · International',
+    'cta.item3.h':'Satisfaction Guarantee','cta.item3.p':'Full refund if you see no results in the first 2 sessions',
+    'cta.form.btn':'Download the ROI of Genius PDF →',
+    'cta.form.note':'No spam. Full confidentiality. First session at no cost.',
+  }
+};
+let currentLang = 'es';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[lang][k] !== undefined) el.textContent = t[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.dataset.i18nHtml;
+    if (t[lang][k] !== undefined) el.innerHTML = t[lang][k];
+  });
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>

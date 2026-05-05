@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genius 3 — Las 24 Caracteristicas del Genio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060608;
+  --deep:#09090f;
+  --panel:#0c0d14;
+  --blue:#00C2FF;
+  --blue-d:#006b8a;
+  --glow:rgba(0,194,255,0.15);
+  --white:#eef2ff;
+  --gray:#7a8099;
+  --lgray:#4a5068;
+  --gold:#F5C842;
+  --green:#40c97a;
+  --border:rgba(0,194,255,0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:.4}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(6,6,8,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,194,255,.06);transition:background .3s}
+nav.scrolled{background:rgba(6,6,8,.97)}
+.nav-logo{display:flex;flex-direction:column;line-height:1;gap:2px;text-decoration:none}
+.nav-logo-name{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.1em}
+.nav-logo-name span{color:var(--blue)}
+.nav-logo-sub{font-size:.58rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--blue)}
+.nav-center{display:flex;gap:2rem;list-style:none}
+.nav-center a{text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);transition:color .2s}
+.nav-center a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:var(--bg)!important;padding:.55rem 1.4rem;font-weight:800!important;letter-spacing:.12em!important}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.lang-toggle{display:flex;align-items:center;gap:.3rem}
+.lang-btn{background:transparent;border:0;cursor:pointer;font-family:'Barlow',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--lgray);padding:.2rem .35rem;transition:color .2s}
+.lang-btn.active,.lang-btn:hover{color:var(--blue)}
+.lang-sep{font-size:.6rem;color:var(--lgray);opacity:.4}
+
+section{padding:7rem 5rem}
+.label{font-size:.68rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.label::before{content:'';display:block;width:26px;height:1px;background:var(--blue)}
+.big-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,5vw,5rem);line-height:.93;text-transform:uppercase}
+.big-title em{font-style:normal;color:var(--blue)}
+.section-copy{font-size:1rem;color:var(--gray);line-height:1.78;font-weight:300;max-width:680px;margin-top:1.5rem}
+.section-copy strong{color:var(--white);font-weight:600}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s,transform .75s}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.btn-p,.btn-s{font-family:'Barlow',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:1rem 2.2rem;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:0}
+.btn-p{background:var(--blue);color:var(--bg)}
+.btn-p:hover{background:#30d5ff;box-shadow:0 0 30px rgba(0,194,255,.45);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--white);border:1px solid rgba(240,244,255,.18)}
+.btn-s:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,194,255,.05)}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4rem;padding:8rem 5rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,194,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.03) 1px,transparent 1px);background-size:64px 64px;animation:gridMove 30s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:64px 64px}}
+.hero-glow-l{position:absolute;top:18%;left:-12%;width:650px;height:650px;background:radial-gradient(circle,rgba(0,194,255,.08) 0%,transparent 65%);pointer-events:none}
+.hero-glow-r{position:absolute;bottom:-10%;right:-8%;width:760px;height:760px;background:radial-gradient(circle,rgba(0,194,255,.12) 0%,transparent 64%);pointer-events:none}
+.hero-left,.hero-right{position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.7rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--blue);margin-bottom:2rem;opacity:0;animation:fadeUp .8s .1s forwards}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--blue)}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3.8rem,7.6vw,7.6rem);font-weight:900;line-height:.88;text-transform:uppercase;opacity:0;animation:fadeUp .9s .25s forwards}
+.hero-h1 em{font-style:normal;color:var(--blue);text-shadow:0 0 60px rgba(0,194,255,.3)}
+.hero-sub{margin-top:2rem;font-size:1.06rem;font-weight:300;color:var(--gray);line-height:1.78;max-width:560px;opacity:0;animation:fadeUp .9s .4s forwards}
+.hero-sub strong{color:var(--white);font-weight:600}
+.hero-btns{display:flex;gap:1rem;margin-top:2.8rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .55s forwards}
+.hero-stats{display:flex;gap:3rem;margin-top:3.4rem;padding-top:2.4rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp .9s .7s forwards}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.9rem;color:var(--blue);line-height:1}
+.hero-stat-label{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:.3rem}
+.hero-collage{min-height:560px;position:relative;opacity:0;animation:fadeUp 1s .6s forwards}
+.portrait-orbit{position:absolute;overflow:hidden;border:1px solid rgba(0,194,255,.25);background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 38px rgba(0,194,255,.08)}
+.portrait-orbit img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.18) contrast(1.05)}
+.portrait-orbit::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.84),transparent 58%)}
+.portrait-orbit span{position:absolute;left:1rem;bottom:1rem;z-index:1;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.p1{width:58%;height:62%;right:6%;top:4%}
+.p2{width:38%;height:38%;left:2%;top:20%}
+.p3{width:42%;height:36%;left:22%;bottom:4%}
+.p4{width:31%;height:32%;right:0;bottom:14%}
+.hero-panel{position:absolute;left:0;bottom:0;width:58%;background:rgba(12,13,20,.92);backdrop-filter:blur(14px);border:1px solid rgba(0,194,255,.2);padding:1.6rem;z-index:3}
+.hero-panel-k{font-size:.6rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:.7rem}
+.hero-panel-v{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-transform:uppercase;line-height:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.marquee-wrap{overflow:hidden;background:rgba(0,194,255,.04);border-top:1px solid rgba(0,194,255,.08);border-bottom:1px solid rgba(0,194,255,.08);padding:1rem 0}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marqueeScroll 25s linear infinite}
+.marquee-item{flex-shrink:0;padding:0 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--lgray);display:flex;align-items:center;gap:2rem}
+.marquee-item span{color:var(--blue);font-size:.5rem}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.7rem}
+.filter-btn{background:rgba(255,255,255,.03);border:1px solid rgba(0,194,255,.14);color:var(--gray);font-family:'Barlow',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:.72rem 1rem;cursor:pointer;transition:all .22s}
+.filter-btn.active,.filter-btn:hover{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+
+.traits-section{background:var(--deep)}
+.traits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.08);margin-top:3rem}
+.trait-card{position:relative;min-height:490px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:transform .28s,border-color .28s,background .28s}
+.trait-card:hover{transform:translateY(-4px);background:#10111a}
+.trait-media{position:relative;height:210px;background:#05070a;overflow:hidden}
+.trait-media img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.22) contrast(1.04);transition:transform .5s,filter .5s}
+.trait-card:hover .trait-media img{transform:scale(1.06);filter:grayscale(0) contrast(1.05)}
+.trait-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.96) 0%,rgba(6,6,8,.28) 58%,rgba(0,194,255,.12) 100%)}
+.trait-num{position:absolute;top:.9rem;left:1rem;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--blue);line-height:1;text-shadow:0 0 18px rgba(0,0,0,.7)}
+.trait-domain{position:absolute;right:1rem;top:1rem;z-index:2;font-size:.56rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--bg);background:var(--blue);padding:.28rem .55rem}
+.trait-featured{position:absolute;left:1rem;bottom:1rem;z-index:2}
+.trait-person{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;text-transform:uppercase;line-height:1}
+.trait-role{font-size:.7rem;color:var(--blue);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:.25rem}
+.trait-body{padding:1.35rem 1.35rem 1.5rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+.trait-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;text-transform:uppercase;line-height:1}
+.trait-desc{font-size:.85rem;color:var(--gray);line-height:1.62;font-weight:300}
+.trait-examples{margin-top:auto;border-top:1px solid rgba(255,255,255,.06);padding-top:.9rem}
+.trait-examples-label{font-size:.58rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:.45rem}
+.trait-examples-list{font-size:.79rem;color:var(--white);line-height:1.55;font-weight:600}
+.trait-action{font-size:.78rem;color:var(--gray);line-height:1.55;font-weight:300;background:rgba(0,194,255,.045);border-left:2px solid var(--blue);padding:.8rem}
+.trait-action strong{color:var(--blue)}
+
+.spotlight-section{background:var(--bg)}
+.spotlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.spotlight-card{position:relative;min-height:420px;overflow:hidden;border:1px solid rgba(0,194,255,.13);background:var(--panel);display:flex;align-items:flex-end}
+.spotlight-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.16) contrast(1.05)}
+.spotlight-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.96),rgba(6,6,8,.42) 52%,rgba(0,194,255,.05))}
+.spotlight-copy{position:relative;z-index:2;padding:2rem}
+.spotlight-k{font-size:.62rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--blue);margin-bottom:.8rem}
+.spotlight-name{font-family:'Barlow Condensed',sans-serif;font-size:2.3rem;font-weight:900;text-transform:uppercase;line-height:1}
+.spotlight-text{font-size:.92rem;color:var(--gray);line-height:1.68;font-weight:300;max-width:520px;margin-top:1rem}
+
+.method-section{background:var(--deep)}
+.method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+.method-step{position:relative;padding:2.4rem 2rem;background:var(--panel);border:1px solid rgba(255,255,255,.05);transition:all .3s}
+.method-step:hover{border-color:rgba(0,194,255,.2);background:rgba(0,194,255,.03)}
+.method-step::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.method-step:hover::before{transform:scaleX(1)}
+.method-step-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;color:rgba(0,194,255,.08);margin-bottom:.4rem}
+.method-step-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.12rem;text-transform:uppercase;margin-bottom:.7rem}
+.method-step-desc{font-size:.84rem;color:var(--gray);line-height:1.65;font-weight:300}
+
+.cta-section{background:linear-gradient(180deg,var(--bg),#040810);border-top:1px solid var(--border)}
+.cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.cta-sub{font-size:1rem;color:var(--gray);line-height:1.78;font-weight:300;margin-top:1.5rem;max-width:480px}
+.contact-form{display:flex;flex-direction:column;gap:.9rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.finput{background:rgba(255,255,255,.03);border:1px solid rgba(0,194,255,.12);color:var(--white);font-family:'Barlow',sans-serif;font-size:.9rem;padding:.95rem 1.1rem;outline:none;width:100%;transition:all .2s}
+.finput:focus{border-color:var(--blue);background:rgba(0,194,255,.04);box-shadow:0 0 0 3px rgba(0,194,255,.08)}
+.finput::placeholder{color:var(--lgray)}
+select.finput{appearance:none;cursor:pointer}
+textarea.finput{resize:vertical;min-height:108px}
+.fsend{width:100%;background:var(--blue);color:var(--bg);font-family:'Barlow',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;padding:1.1rem;border:0;cursor:pointer;transition:all .25s}
+.fsend:hover{background:#30d5ff;box-shadow:0 0 30px rgba(0,194,255,.4)}
+.form-note{font-size:.7rem;color:var(--lgray)}
+
+footer{background:var(--deep);border-top:1px solid rgba(0,194,255,.07);padding:5rem 5rem 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.footer-brand-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.1em;margin-bottom:.3rem}
+.footer-brand-name span{color:var(--blue)}
+.footer-brand-tag{font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:1.2rem}
+.footer-brand-desc{font-size:.82rem;color:var(--gray);line-height:1.7;font-weight:300;max-width:280px}
+.footer-col h4{font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:1.3rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul a{text-decoration:none;font-size:.82rem;color:var(--gray);font-weight:300;transition:color .2s}
+.footer-col ul a:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.footer-bottom p,.footer-bottom span{font-size:.72rem;color:var(--lgray)}
+.footer-bottom span{color:var(--blue)}
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:400;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:waPulse 2.5s infinite}
+.wa-float:hover{transform:scale(1.1);animation:none;box-shadow:0 6px 30px rgba(37,211,102,.65)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 40px rgba(37,211,102,.75)}}
+
+@media (max-width:1200px){
+  nav{padding:1rem 2rem}
+  .hero{padding:7rem 3rem 4rem}
+  section{padding:5rem 3rem}
+  .traits-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-center{display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 4rem;gap:3rem}
+  .hero-collage{min-height:430px}
+  section{padding:4rem 1.5rem}
+  .traits-grid{grid-template-columns:repeat(2,1fr)}
+  .spotlight-grid,.cta-inner{grid-template-columns:1fr}
+  .method-steps{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+}
+@media (max-width:580px){
+  .hero-btns,.hero-stats{flex-direction:column}
+  .hero-stats{gap:1.5rem}
+  .hero-collage{display:none}
+  .traits-grid,.method-steps,.form-row{grid-template-columns:1fr}
+  .trait-card{min-height:auto}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-name">Genius<span>3</span></div>
+    <div class="nav-logo-sub" data-i18n="nav.sub">Las 24 Caracteristicas del Genio</div>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#caracteristicas" data-i18n="nav.link1">Caracteristicas</a></li>
+    <li><a href="#ejemplos" data-i18n="nav.link2">Ejemplos</a></li>
+    <li><a href="#metodo" data-i18n="nav.link3">Metodo</a></li>
+    <li><a href="#contacto" class="nav-cta" data-i18n="nav.cta">Diagnostico</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow-l"></div>
+  <div class="hero-glow-r"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">Genius Inc · David Romero · Mundo de Genios</div>
+    <h1 class="hero-h1" data-i18n-html="hero.h1">Los genios no nacen.<br><em>Se entrenan.</em></h1>
+    <p class="hero-sub" data-i18n-html="hero.sub">Explora las <strong>24 caracteristicas del genio</strong> con imagenes y ejemplos de cientificos, artistas, lideres, emprendedores y creadores que cambiaron la historia.</p>
+    <div class="hero-btns">
+      <a class="btn-p" href="#caracteristicas" data-i18n="hero.btn1">Ver las 24</a>
+      <a class="btn-s" href="#contacto" data-i18n="hero.btn2">Agendar diagnostico</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" data-count="24">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat1">Rasgos entrenables</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="96">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat2">Ejemplos famosos</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="4">0</div>
+        <div class="hero-stat-label" data-i18n="hero.stat3">Areas de genio</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-collage">
+      <div class="portrait-orbit p1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg" alt="Albert Einstein"><span>Einstein</span></div>
+      <div class="portrait-orbit p2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg" alt="Marie Curie"><span>Curie</span></div>
+      <div class="portrait-orbit p3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo,_by_Guillermo_Kahlo.jpg" alt="Frida Kahlo"><span>Kahlo</span></div>
+      <div class="portrait-orbit p4"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nikola_Tesla_circa_1890.jpeg" alt="Nikola Tesla"><span>Tesla</span></div>
+      <div class="hero-panel">
+        <div class="hero-panel-k" data-i18n="hero.panel.k">Mapa visual</div>
+        <div class="hero-panel-v" data-i18n-html="hero.panel.v">24 rasgos.<br>Una mente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Leonardo da Vinci <span>*</span></div>
+    <div class="marquee-item">Albert Einstein <span>*</span></div>
+    <div class="marquee-item">Frida Kahlo <span>*</span></div>
+    <div class="marquee-item">Mozart <span>*</span></div>
+    <div class="marquee-item">Marie Curie <span>*</span></div>
+    <div class="marquee-item">Steve Jobs <span>*</span></div>
+    <div class="marquee-item">Nelson Mandela <span>*</span></div>
+    <div class="marquee-item">Gabriel Garcia Marquez <span>*</span></div>
+    <div class="marquee-item">Leonardo da Vinci <span>*</span></div>
+    <div class="marquee-item">Albert Einstein <span>*</span></div>
+    <div class="marquee-item">Frida Kahlo <span>*</span></div>
+    <div class="marquee-item">Mozart <span>*</span></div>
+    <div class="marquee-item">Marie Curie <span>*</span></div>
+    <div class="marquee-item">Steve Jobs <span>*</span></div>
+    <div class="marquee-item">Nelson Mandela <span>*</span></div>
+    <div class="marquee-item">Gabriel Garcia Marquez <span>*</span></div>
+  </div>
+</div>
+
+<section class="traits-section" id="caracteristicas">
+  <div class="label reveal" data-i18n="traits.label">El sistema completo</div>
+  <h2 class="big-title reveal" data-i18n-html="traits.title">Las <em>24</em> caracteristicas<br>con genios famosos</h2>
+  <p class="section-copy reveal" data-i18n-html="traits.copy">Cada tarjeta conecta un rasgo con un rostro visible y con otros nombres de referencia. No es para idolatrar personas: es para reconocer <strong>patrones entrenables</strong>.</p>
+  <div class="filters reveal d1" id="filters"></div>
+  <div class="traits-grid reveal d2" id="traitsGrid"></div>
+</section>
+
+<section class="spotlight-section" id="ejemplos">
+  <div class="label reveal" data-i18n="spot.label">Mas ejemplos</div>
+  <h2 class="big-title reveal" data-i18n-html="spot.title">Artistas y genios<br>que activaron <em>varios rasgos</em></h2>
+  <div class="spotlight-grid">
+    <article class="spotlight-card reveal d1">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg" alt="Leonardo da Vinci">
+      <div class="spotlight-copy">
+        <div class="spotlight-k">Arte + Ciencia + Imaginacion</div>
+        <div class="spotlight-name">Leonardo da Vinci</div>
+        <p class="spotlight-text">Combino curiosidad, conocimiento, observacion, versatilidad e imaginacion. Su vida muestra que el genio no vive en una sola disciplina.</p>
+      </div>
+    </article>
+    <article class="spotlight-card reveal d2">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steve_Jobs_Headshot_2010-CROP.jpg" alt="Steve Jobs">
+      <div class="spotlight-copy">
+        <div class="spotlight-k">Vision + Comunicacion + Perfeccionismo</div>
+        <div class="spotlight-name">Steve Jobs</div>
+        <p class="spotlight-text">Hizo de la comunicacion una herramienta de liderazgo y llevo el perfeccionismo al producto, al diseno y a la experiencia completa.</p>
+      </div>
+    </article>
+    <article class="spotlight-card reveal d3">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo,_by_Guillermo_Kahlo.jpg" alt="Frida Kahlo">
+      <div class="spotlight-copy">
+        <div class="spotlight-k">Individualismo + Valentia + Honestidad</div>
+        <div class="spotlight-name">Frida Kahlo</div>
+        <p class="spotlight-text">Convirtio dolor, identidad y simbolos personales en una obra que nadie podia copiar. Su fuerza fue ser radicalmente ella misma.</p>
+      </div>
+    </article>
+    <article class="spotlight-card reveal d4">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela_1994.jpg" alt="Nelson Mandela">
+      <div class="spotlight-copy">
+        <div class="spotlight-k">Paciencia + Idealismo + Liderazgo</div>
+        <div class="spotlight-name">Nelson Mandela</div>
+        <p class="spotlight-text">Su liderazgo mostro que el genio tambien puede ser moral: sostener una vision humana durante decadas y convertirla en accion.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="method-section" id="metodo">
+  <div class="label reveal" data-i18n="method.label">Como usar esta pagina</div>
+  <h2 class="big-title reveal" data-i18n-html="method.title">Convierte inspiracion<br>en <em>entrenamiento</em></h2>
+  <div class="method-steps">
+    <div class="method-step reveal d1">
+      <div class="method-step-num">01</div>
+      <div class="method-step-title" data-i18n="method.s1.t">Identifica</div>
+      <div class="method-step-desc" data-i18n="method.s1.d">Elige las 3 caracteristicas que mas te faltan en tu liderazgo o negocio actual.</div>
+    </div>
+    <div class="method-step reveal d2">
+      <div class="method-step-num">02</div>
+      <div class="method-step-title" data-i18n="method.s2.t">Modela</div>
+      <div class="method-step-desc" data-i18n="method.s2.d">Observa como las expresaron personas famosas, sin copiar su vida ni su personalidad.</div>
+    </div>
+    <div class="method-step reveal d3">
+      <div class="method-step-num">03</div>
+      <div class="method-step-title" data-i18n="method.s3.t">Practica</div>
+      <div class="method-step-desc" data-i18n="method.s3.d">Convierte cada rasgo en una accion semanal concreta, medible y visible.</div>
+    </div>
+    <div class="method-step reveal d4">
+      <div class="method-step-num">04</div>
+      <div class="method-step-title" data-i18n="method.s4.t">Mide</div>
+      <div class="method-step-desc" data-i18n="method.s4.d">Revisa resultados cada 30 dias y sube el nivel de dificultad.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div>
+      <div class="label reveal" data-i18n="cta.label">Diagnostico Genius 3</div>
+      <h2 class="big-title reveal" data-i18n-html="cta.title">Descubre tus<br><em>3 rasgos clave</em></h2>
+      <p class="cta-sub reveal" data-i18n-html="cta.sub">En una primera conversacion identificamos que caracteristicas necesitas activar primero para desbloquear liderazgo, creatividad y ejecucion.</p>
+    </div>
+    <div class="reveal d2">
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <div class="form-row">
+          <input class="finput" type="text" placeholder="Nombre completo *" data-i18n-ph="form.name" required>
+          <input class="finput" type="email" placeholder="Email *" data-i18n-ph="form.email" required>
+        </div>
+        <input class="finput" type="tel" placeholder="WhatsApp / Telefono *" data-i18n-ph="form.phone" required>
+        <select class="finput">
+          <option value="">Area que quieres desarrollar</option>
+          <option>Liderazgo y equipo</option>
+          <option>Creatividad e innovacion</option>
+          <option>Ventas y comunicacion</option>
+          <option>Disciplina y ejecucion</option>
+        </select>
+        <textarea class="finput" placeholder="Cuentame brevemente tu mayor desafio hoy" data-i18n-ph="form.msg"></textarea>
+        <button class="fsend" type="submit" data-i18n="form.btn">Enviar y agendar diagnostico</button>
+        <p class="form-note" data-i18n="form.note">Confidencialidad garantizada. Primera conversacion sin costo.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Genius<span>3</span></div>
+      <div class="footer-brand-tag">David Romero · Mundo de Genios</div>
+      <p class="footer-brand-desc">Una pagina visual para estudiar las 24 caracteristicas del genio a traves de personas que dejaron huella.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Paginas</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="genius-inc.html">Genius Inc</a></li>
+        <li><a href="coaching-empresarial.html">Consultoria Empresarial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#caracteristicas">Las 24</a></li>
+        <li><a href="#ejemplos">Ejemplos</a></li>
+        <li><a href="#metodo">Metodo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573000000000">WhatsApp</a></li>
+        <li><a href="#">daromelendez@gmail.com</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 David Romero · Genius 3 · Todos los derechos reservados</p>
+    <span>mundodegenios.cr</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573000000000" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+const traits = [
+  {n:1,domain:'Liderazgo',filter:'liderazgo',name:'Determinacion',person:'Thomas Edison',role:'Inventor',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Edison2.jpg',desc:'Persistir durante largos periodos sin abandonar el objetivo importante.',examples:['Serena Williams','Walt Disney','J.K. Rowling'],action:'Define una meta de 90 dias y una accion diaria que no se negocia.'},
+  {n:2,domain:'Liderazgo',filter:'liderazgo',name:'Valentia',person:'Nelson Mandela',role:'Lider social',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela_1994.jpg',desc:'Avanzar aunque exista miedo, critica, incertidumbre o resistencia.',examples:['Frida Kahlo','Rosa Parks','Malala Yousafzai'],action:'Haz una conversacion dificil que has evitado, con respeto y datos.'},
+  {n:3,domain:'Ejecucion',filter:'ejecucion',name:'Dedicacion a metas',person:'Michael Jordan',role:'Atleta',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jordan_in_2014.jpg',desc:'Saber exactamente que se quiere y perseguirlo con disciplina diaria.',examples:['Cristiano Ronaldo','Kobe Bryant','Beyonce'],action:'Cambia una meta vaga por un resultado con fecha, numero y responsable.'},
+  {n:4,domain:'Ciencia',filter:'ciencia',name:'Conocimiento',person:'Marie Curie',role:'Cientifica',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg',desc:'Buscar informacion, estudiar y aprender como forma de vida.',examples:['Leonardo da Vinci','Stephen Hawking','Ada Lovelace'],action:'Agenda una hora semanal fija para estudiar tu industria sin interrupciones.'},
+  {n:5,domain:'Liderazgo',filter:'liderazgo',name:'Honestidad',person:'Abraham Lincoln',role:'Presidente',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Abraham_Lincoln_O-77_matte_collodion_print.jpg',desc:'Ver la realidad como es y asumir errores sin esconderlos.',examples:['Mahatma Gandhi','Maya Angelou','George Washington'],action:'Nombra el problema real de tu equipo sin suavizarlo ni atacar a nadie.'},
+  {n:6,domain:'Liderazgo',filter:'liderazgo',name:'Optimismo',person:'Walt Disney',role:'Creador',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_1946.JPG',desc:'Sostener una expectativa de posibilidad incluso cuando hay obstaculos.',examples:['Oprah Winfrey','Lin-Manuel Miranda','Richard Branson'],action:'Ante un fallo, escribe tres aprendizajes antes de sacar conclusiones.'},
+  {n:7,domain:'Ciencia',filter:'ciencia',name:'Capacidad de juzgar',person:'Charles Darwin',role:'Naturalista',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_seated_crop.jpg',desc:'Evaluar hechos antes de opinar y cambiar de idea cuando la evidencia cambia.',examples:['Socrates','Carl Sagan','Hannah Arendt'],action:'Antes de decidir, separa datos, interpretaciones y suposiciones.'},
+  {n:8,domain:'Arte',filter:'arte',name:'Entusiasmo',person:'Wolfgang Amadeus Mozart',role:'Compositor',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Mozart_1782.jpg',desc:'Transmitir energia viva por el trabajo y contagiar a otros con ella.',examples:['Freddie Mercury','Lin-Manuel Miranda','Shakira'],action:'Empieza tu dia con una tarea que te conecte con el proposito del trabajo.'},
+  {n:9,domain:'Negocios',filter:'negocios',name:'Arriesgarse',person:'Elon Musk',role:'Emprendedor',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society_(crop2).jpg',desc:'Tomar riesgos calculados y aprender rapidamente del error.',examples:['Amelia Earhart','Steve Jobs','Jeff Bezos'],action:'Calcula el peor escenario real de una decision que has postergado.'},
+  {n:10,domain:'Ejecucion',filter:'ejecucion',name:'Energia dinamica',person:'Madonna',role:'Artista',image:'https://commons.wikimedia.org/wiki/Special:FilePath/MadonnaO2171023_(97_of_133)_(53269593753)_(cropped).jpg',desc:'Crear movimiento, producir, iterar y no esperar condiciones perfectas.',examples:['James Brown','Tina Turner','Pablo Picasso'],action:'Haz primero las tres acciones de mayor impacto de la semana.'},
+  {n:11,domain:'Negocios',filter:'negocios',name:'Espiritu emprendedor',person:'Steve Jobs',role:'Cofundador de Apple',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Steve_Jobs_Headshot_2010-CROP.jpg',desc:'Ver oportunidad donde otros ven problema y construir algo util.',examples:['Sara Blakely','Henry Ford','Estée Lauder'],action:'Encuentra un problema repetido de tus clientes y conviertelo en oferta.'},
+  {n:12,domain:'Comunicacion',filter:'comunicacion',name:'Persuasion',person:'Martin Luther King Jr.',role:'Orador',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Luther_King,_Jr..jpg',desc:'Mover a las personas con ideas claras, emocion y sentido de mision.',examples:['Winston Churchill','Barack Obama','Eva Peron'],action:'Antes de hablar, define que le importa a la otra persona.'},
+  {n:13,domain:'Comunicacion',filter:'comunicacion',name:'Extroversion',person:'Oprah Winfrey',role:'Comunicadora',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Oprah_Winfrey_at_2011_TCA.jpg',desc:'Crear conexiones genuinas y hacer que otros se sientan vistos.',examples:['Ellen DeGeneres','Will Smith','Celia Cruz'],action:'Contacta esta semana a tres personas sin pedir nada.'},
+  {n:14,domain:'Comunicacion',filter:'comunicacion',name:'Comunicacion',person:'Gabriel Garcia Marquez',role:'Escritor',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Gabriel_Garcia_Marquez.jpg',desc:'Convertir ideas complejas en mensajes que otros recuerdan y comparten.',examples:['Maya Angelou','Jorge Luis Borges','Pablo Neruda'],action:'Explica tu propuesta en 30 segundos con palabras simples.'},
+  {n:15,domain:'Liderazgo',filter:'liderazgo',name:'Paciencia',person:'Mahatma Gandhi',role:'Lider politico',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Mahatma-Gandhi,_studio,_1931.jpg',desc:'Sostener el proceso con calma sin perder exigencia interna.',examples:['Nelson Mandela','Jane Goodall','Toni Morrison'],action:'Elige una persona con quien practicar paciencia y un estandar personal que elevar.'},
+  {n:16,domain:'Ciencia',filter:'ciencia',name:'Percepcion',person:'Albert Einstein',role:'Fisico',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg',desc:'Detectar patrones invisibles, detalles sutiles y relaciones nuevas.',examples:['Sherlock Holmes','Virginia Woolf','Claude Monet'],action:'Observa una reunion cinco minutos antes de intervenir.'},
+  {n:17,domain:'Arte',filter:'arte',name:'Perfeccionismo',person:'Pablo Picasso',role:'Artista',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Pablo_picasso_1.jpg',desc:'Elevar el estandar sin permitir que la perfeccion paralice la entrega.',examples:['Stanley Kubrick','Beyonce','Virgil Abloh'],action:'Define el estandar minimo de tu trabajo importante y subelo un 10%.'},
+  {n:18,domain:'Arte',filter:'arte',name:'Sentido del humor',person:'Charlie Chaplin',role:'Cineasta',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Charlie_Chaplin_portrait.jpg',desc:'Usar humor para observar la vida, aliviar tension y aprender mas rapido.',examples:['Robin Williams','Cantinflas','Lucille Ball'],action:'Encuentra el aprendizaje y el angulo ligero de un error reciente.'},
+  {n:19,domain:'Arte',filter:'arte',name:'Versatilidad',person:'Leonardo da Vinci',role:'Polimata',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg',desc:'Moverse entre disciplinas y aprender lo necesario para crear mejor.',examples:['Donald Glover','David Bowie','Benjamin Franklin'],action:'Aprende este mes una habilidad fuera de tu area principal.'},
+  {n:20,domain:'Arte',filter:'arte',name:'Adaptabilidad',person:'David Bowie',role:'Musico',image:'https://commons.wikimedia.org/wiki/Special:FilePath/David_Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg',desc:'Reinventarse cuando cambia el contexto sin perder identidad central.',examples:['Madonna','Prince','Lady Gaga'],action:'Identifica un cambio reciente y la oportunidad que trajo.'},
+  {n:21,domain:'Ciencia',filter:'ciencia',name:'Curiosidad',person:'Ada Lovelace',role:'Pionera computacional',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg',desc:'Preguntar, explorar y no aceptar la superficie como respuesta final.',examples:['Richard Feynman','Jane Goodall','Neil deGrasse Tyson'],action:'Haz tres preguntas genuinas antes de proponer una solucion.'},
+  {n:22,domain:'Arte',filter:'arte',name:'Individualismo',person:'Frida Kahlo',role:'Artista',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo,_by_Guillermo_Kahlo.jpg',desc:'Sostener una voz propia aunque contradiga la moda o el consenso.',examples:['Jean-Michel Basquiat','Bjork','Salvador Dali'],action:'Escribe una idea que no has dicho por miedo a diferenciarte.'},
+  {n:23,domain:'Liderazgo',filter:'liderazgo',name:'Idealismo',person:'Maya Angelou',role:'Poeta y activista',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Maya_Angelou_2013.jpg',desc:'Trabajar por una vision que beneficia a mas personas que a uno mismo.',examples:['Mother Teresa','Greta Thunberg','Cesar Chavez'],action:'Define el impacto humano que quieres producir con tu trabajo.'},
+  {n:24,domain:'Arte',filter:'arte',name:'Imaginacion',person:'Jules Verne',role:'Escritor',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Jules_Verne_by_Nadar.jpg',desc:'Imaginar mundos, productos, historias o soluciones que todavia no existen.',examples:['George Lucas','Hayao Miyazaki','Octavia Butler'],action:'Durante 10 minutos pregunta: que seria posible si no existiera esta limitacion.'}
+];
+
+const filters = [
+  {id:'all',labelEs:'Todos',labelEn:'All'},
+  {id:'arte',labelEs:'Arte',labelEn:'Art'},
+  {id:'ciencia',labelEs:'Ciencia',labelEn:'Science'},
+  {id:'liderazgo',labelEs:'Liderazgo',labelEn:'Leadership'},
+  {id:'negocios',labelEs:'Negocios',labelEn:'Business'},
+  {id:'comunicacion',labelEs:'Comunicacion',labelEn:'Communication'},
+  {id:'ejecucion',labelEs:'Ejecucion',labelEn:'Execution'}
+];
+
+const t = {
+  es: {
+    'nav.sub':'Las 24 Caracteristicas del Genio',
+    'nav.link1':'Caracteristicas','nav.link2':'Ejemplos','nav.link3':'Metodo','nav.cta':'Diagnostico',
+    'hero.eyebrow':'Genius Inc · David Romero · Mundo de Genios',
+    'hero.h1':'Los genios no nacen.<br><em>Se entrenan.</em>',
+    'hero.sub':'Explora las <strong>24 caracteristicas del genio</strong> con imagenes y ejemplos de cientificos, artistas, lideres, emprendedores y creadores que cambiaron la historia.',
+    'hero.btn1':'Ver las 24','hero.btn2':'Agendar diagnostico',
+    'hero.stat1':'Rasgos entrenables','hero.stat2':'Ejemplos famosos','hero.stat3':'Areas de genio',
+    'hero.panel.k':'Mapa visual','hero.panel.v':'24 rasgos.<br>Una mente.',
+    'traits.label':'El sistema completo',
+    'traits.title':'Las <em>24</em> caracteristicas<br>con genios famosos',
+    'traits.copy':'Cada tarjeta conecta un rasgo con un rostro visible y con otros nombres de referencia. No es para idolatrar personas: es para reconocer <strong>patrones entrenables</strong>.',
+    'spot.label':'Mas ejemplos','spot.title':'Artistas y genios<br>que activaron <em>varios rasgos</em>',
+    'method.label':'Como usar esta pagina','method.title':'Convierte inspiracion<br>en <em>entrenamiento</em>',
+    'method.s1.t':'Identifica','method.s1.d':'Elige las 3 caracteristicas que mas te faltan en tu liderazgo o negocio actual.',
+    'method.s2.t':'Modela','method.s2.d':'Observa como las expresaron personas famosas, sin copiar su vida ni su personalidad.',
+    'method.s3.t':'Practica','method.s3.d':'Convierte cada rasgo en una accion semanal concreta, medible y visible.',
+    'method.s4.t':'Mide','method.s4.d':'Revisa resultados cada 30 dias y sube el nivel de dificultad.',
+    'cta.label':'Diagnostico Genius 3','cta.title':'Descubre tus<br><em>3 rasgos clave</em>',
+    'cta.sub':'En una primera conversacion identificamos que caracteristicas necesitas activar primero para desbloquear liderazgo, creatividad y ejecucion.',
+    'form.name':'Nombre completo *','form.email':'Email *','form.phone':'WhatsApp / Telefono *','form.msg':'Cuentame brevemente tu mayor desafio hoy',
+    'form.btn':'Enviar y agendar diagnostico','form.note':'Confidencialidad garantizada. Primera conversacion sin costo.',
+    'trait.examples':'Mas ejemplos','trait.action':'Entrenamiento'
+  },
+  en: {
+    'nav.sub':'The 24 Characteristics of Genius',
+    'nav.link1':'Traits','nav.link2':'Examples','nav.link3':'Method','nav.cta':'Diagnostic',
+    'hero.eyebrow':'Genius Inc · David Romero · World of Geniuses',
+    'hero.h1':'Geniuses are not born.<br><em>They are trained.</em>',
+    'hero.sub':'Explore the <strong>24 characteristics of genius</strong> with images and examples from scientists, artists, leaders, entrepreneurs and creators who changed history.',
+    'hero.btn1':'See the 24','hero.btn2':'Book diagnostic',
+    'hero.stat1':'Trainable traits','hero.stat2':'Famous examples','hero.stat3':'Areas of genius',
+    'hero.panel.k':'Visual map','hero.panel.v':'24 traits.<br>One mind.',
+    'traits.label':'The complete system',
+    'traits.title':'The <em>24</em> characteristics<br>with famous geniuses',
+    'traits.copy':'Each card connects one trait with a visible face and more reference names. This is not about idolizing people: it is about recognizing <strong>trainable patterns</strong>.',
+    'spot.label':'More examples','spot.title':'Artists and geniuses<br>who activated <em>multiple traits</em>',
+    'method.label':'How to use this page','method.title':'Turn inspiration<br>into <em>training</em>',
+    'method.s1.t':'Identify','method.s1.d':'Choose the 3 traits you most need in your current leadership or business.',
+    'method.s2.t':'Model','method.s2.d':'Observe how famous people expressed them, without copying their life or personality.',
+    'method.s3.t':'Practice','method.s3.d':'Turn each trait into a concrete, measurable, visible weekly action.',
+    'method.s4.t':'Measure','method.s4.d':'Review results every 30 days and raise the difficulty level.',
+    'cta.label':'Genius 3 Diagnostic','cta.title':'Discover your<br><em>3 key traits</em>',
+    'cta.sub':'In a first conversation we identify which traits you need to activate first to unlock leadership, creativity and execution.',
+    'form.name':'Full name *','form.email':'Email *','form.phone':'WhatsApp / Phone *','form.msg':'Briefly tell me your biggest challenge today',
+    'form.btn':'Send and book diagnostic','form.note':'Full confidentiality. First conversation at no cost.',
+    'trait.examples':'More examples','trait.action':'Training'
+  }
+};
+
+let currentLang = 'es';
+let activeFilter = 'all';
+
+function renderFilters() {
+  const wrap = document.getElementById('filters');
+  wrap.innerHTML = filters.map(f => `<button class="filter-btn ${f.id === activeFilter ? 'active' : ''}" data-filter="${f.id}">${currentLang === 'en' ? f.labelEn : f.labelEs}</button>`).join('');
+  wrap.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      renderFilters();
+      renderTraits();
+    });
+  });
+}
+
+function renderTraits() {
+  const grid = document.getElementById('traitsGrid');
+  const visible = activeFilter === 'all' ? traits : traits.filter(trait => trait.filter === activeFilter);
+  grid.innerHTML = visible.map(trait => `
+    <article class="trait-card">
+      <div class="trait-media">
+        <img src="${trait.image}" alt="${trait.person}" loading="lazy">
+        <div class="trait-num">${String(trait.n).padStart(2,'0')}</div>
+        <div class="trait-domain">${trait.domain}</div>
+        <div class="trait-featured">
+          <div class="trait-person">${trait.person}</div>
+          <div class="trait-role">${trait.role}</div>
+        </div>
+      </div>
+      <div class="trait-body">
+        <div class="trait-name">${trait.name}</div>
+        <p class="trait-desc">${trait.desc}</p>
+        <div class="trait-examples">
+          <div class="trait-examples-label">${t[currentLang]['trait.examples']}</div>
+          <div class="trait-examples-list">${trait.examples.join(' · ')}</div>
+        </div>
+        <div class="trait-action"><strong>${t[currentLang]['trait.action']}:</strong> ${trait.action}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[lang][key] !== undefined) el.textContent = t[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (t[lang][key] !== undefined) el.innerHTML = t[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (t[lang][key] !== undefined) el.placeholder = t[lang][key];
+  });
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+  renderFilters();
+  renderTraits();
+}
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('nav').classList.toggle('scrolled', h.scrollTop > 50);
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function animateCount(el) {
+  const target = parseInt(el.dataset.count, 10);
+  const duration = 1500;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(entry.target);
+      counterObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', event => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+function handleContact(event) {
+  event.preventDefault();
+  const btn = event.currentTarget.querySelector('.fsend');
+  btn.textContent = currentLang === 'en' ? 'Sent - we will contact you soon' : 'Enviado - te contactamos pronto';
+  btn.style.background = '#40c97a';
+}
+
+renderFilters();
+renderTraits();
+</script>
+</body>
+</html>

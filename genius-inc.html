@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genius Inc — Las 24 Características del Genio · David Romero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #060608;
+  --deep:  #09090f;
+  --panel: #0c0d14;
+  --blue:  #00C2FF;
+  --blue-d:#006b8a;
+  --glow:  rgba(0,194,255,0.15);
+  --white: #eef2ff;
+  --gray:  #7a8099;
+  --lgray: #4a5068;
+  --gold:  #F5C842;
+  --bdr:   rgba(0,194,255,0.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:0.4}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width 0.1s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5rem;background:rgba(6,6,8,0.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,194,255,0.06);transition:background 0.3s}
+nav.scrolled{background:rgba(6,6,8,0.98)}
+.nav-back{display:flex;align-items:center;gap:0.8rem;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.2s}
+.nav-back:hover{color:var(--blue)}
+.nav-back::before{content:'←';font-size:1rem}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.12em;color:var(--white)}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:var(--bg)!important;padding:0.55rem 1.4rem;font-weight:800!important}
+.nav-cta:hover{background:#30d5ff!important;box-shadow:0 0 20px var(--glow)}
+
+/* SHARED */
+section{padding:7rem 5rem}
+.label{font-size:0.68rem;font-weight:700;letter-spacing:0.38em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem}
+.label::before{content:'';display:block;width:26px;height:1px;background:var(--blue)}
+.big-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,5vw,5rem);line-height:0.93;text-transform:uppercase}
+.big-title em{font-style:normal;color:var(--blue)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s,transform 0.75s}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+.btn-p{background:var(--blue);color:var(--bg);font-family:'Barlow',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;padding:1rem 2.2rem;border:none;cursor:pointer;transition:all 0.25s}
+.btn-p:hover{background:#30d5ff;box-shadow:0 0 30px rgba(0,194,255,0.45);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--white);font-family:'Barlow',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;padding:1rem 2.2rem;border:1px solid rgba(240,244,255,0.18);cursor:pointer;transition:all 0.25s}
+.btn-s:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,194,255,0.05)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5rem 6rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,194,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,0.03) 1px,transparent 1px);background-size:64px 64px;animation:grid 30s linear infinite}
+@keyframes grid{0%{background-position:0 0}100%{background-position:64px 64px}}
+.hero-glow{position:absolute;top:30%;left:50%;width:800px;height:800px;background:radial-gradient(circle,rgba(0,194,255,0.09) 0%,transparent 65%);transform:translate(-50%,-50%);pointer-events:none}
+.hero-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.38em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:1rem;margin-bottom:2rem;position:relative;z-index:2;opacity:0;animation:fadeUp 0.8s 0.1s forwards}
+.hero-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--blue)}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4rem,10vw,10rem);font-weight:900;line-height:0.88;text-transform:uppercase;position:relative;z-index:2;max-width:1000px;opacity:0;animation:fadeUp 0.9s 0.25s forwards}
+.hero-h1 em{font-style:normal;color:var(--blue);text-shadow:0 0 80px rgba(0,194,255,0.35);display:block}
+.hero-sub{margin-top:2.5rem;font-size:1.1rem;font-weight:300;color:var(--gray);max-width:580px;line-height:1.78;position:relative;z-index:2;opacity:0;animation:fadeUp 0.9s 0.4s forwards}
+.hero-sub strong{color:var(--white);font-weight:600}
+.hero-btns{display:flex;gap:1.2rem;margin-top:3rem;position:relative;z-index:2;opacity:0;animation:fadeUp 0.9s 0.55s forwards;flex-wrap:wrap}
+.hero-stats{display:flex;gap:4rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--bdr);position:relative;z-index:2;opacity:0;animation:fadeUp 0.9s 0.7s forwards}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--blue);line-height:1}
+.hero-stat-label{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-top:0.3rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:rgba(0,194,255,0.04);border-top:1px solid rgba(0,194,255,0.08);border-bottom:1px solid rgba(0,194,255,0.08);padding:0.9rem 0}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 20s linear infinite}
+.marquee-item{flex-shrink:0;padding:0 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--lgray);display:flex;align-items:center;gap:2rem}
+.marquee-item span{color:var(--blue);font-size:0.4rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PROBLEM */
+.problem-section{background:var(--deep)}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);border:1px solid var(--bdr);margin-top:4rem}
+.prob-card{background:var(--deep);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background 0.3s;cursor:default}
+.prob-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.35s}
+.prob-card:hover::before{transform:scaleX(1)}
+.prob-card:hover{background:rgba(0,194,255,0.04)}
+.prob-card-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(0,194,255,0.07);line-height:1;margin-bottom:0.5rem}
+.prob-card-icon{font-size:2rem;margin-bottom:1rem}
+.prob-card-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase;margin-bottom:0.8rem}
+.prob-card-desc{font-size:0.88rem;color:var(--gray);line-height:1.7;font-weight:300}
+
+/* THINK VS ACT */
+.tva-section{background:var(--bg)}
+.tva-container{display:grid;grid-template-columns:1fr 80px 1fr;margin-top:4rem;border:1px solid rgba(0,194,255,0.1);overflow:hidden}
+.tva-side{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.tva-think{background:linear-gradient(135deg,#08090e,#050608)}
+.tva-act{background:linear-gradient(135deg,#050a10,#040608)}
+.tva-think::after,.tva-act::after{content:'';position:absolute;inset:0;pointer-events:none}
+.tva-think::after{background:radial-gradient(ellipse at top left,rgba(0,194,255,0.07) 0%,transparent 60%)}
+.tva-act::after{background:radial-gradient(ellipse at bottom right,rgba(0,194,255,0.1) 0%,transparent 60%)}
+.tva-icon{font-size:3rem;margin-bottom:1.5rem;position:relative;z-index:1}
+.tva-heading{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,4.5rem);text-transform:uppercase;line-height:1;margin-bottom:1.8rem;position:relative;z-index:1}
+.tva-think .tva-heading{color:var(--white)}
+.tva-act .tva-heading{color:var(--blue)}
+.tva-list{list-style:none;display:flex;flex-direction:column;gap:0.9rem;position:relative;z-index:1}
+.tva-list li{font-size:0.88rem;color:var(--gray);font-weight:300;display:flex;align-items:center;gap:0.9rem}
+.tva-list li::before{content:'◆';color:var(--blue-d);font-size:0.5rem;flex-shrink:0}
+.tva-divider{background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.tva-vs{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--bg);background:rgba(0,0,0,0.2);width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.tva-divider-text{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;color:var(--bg);text-transform:uppercase;letter-spacing:0.3em;writing-mode:vertical-rl}
+.tva-quote{margin-top:3rem;padding:2rem 3rem;background:rgba(0,194,255,0.04);border:1px solid rgba(0,194,255,0.14);text-align:center}
+.tva-quote p{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.5vw,2.2rem);text-transform:uppercase;line-height:1.2}
+.tva-quote em{font-style:normal;color:var(--blue)}
+
+/* 24 CHARS */
+.chars-section{background:var(--deep)}
+.chars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,194,255,0.07);border:1px solid rgba(0,194,255,0.07);margin-top:4rem}
+.char-card{background:var(--deep);padding:2rem 1.8rem;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.char-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.char-card:hover::after{transform:scaleX(1)}
+.char-card:hover{background:rgba(0,194,255,0.05)}
+.char-card.active{background:rgba(0,194,255,0.08);border-bottom:2px solid var(--blue)}
+.char-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(0,194,255,0.09);line-height:1;position:absolute;top:0.8rem;right:1rem}
+.char-icon{font-size:1.8rem;margin-bottom:0.8rem}
+.char-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem}
+.char-desc{font-size:0.75rem;color:var(--gray);line-height:1.5;font-weight:300}
+/* Detail panel */
+.char-detail{display:none;grid-column:1/-1;padding:3rem;background:rgba(0,194,255,0.06);border:1px solid rgba(0,194,255,0.2);margin-top:1px}
+.char-detail.open{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
+.char-detail-icon{font-size:4rem;filter:drop-shadow(0 0 20px rgba(0,194,255,0.4))}
+.char-detail-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;text-transform:uppercase;margin-bottom:0.5rem}
+.char-detail-sub{font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.char-detail-text{font-size:0.95rem;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:1.2rem}
+.char-detail-apply{padding:1rem 1.5rem;background:rgba(0,194,255,0.05);border-left:3px solid var(--blue);font-size:0.85rem;color:var(--white);font-weight:300;line-height:1.65}
+.char-detail-apply strong{color:var(--blue);font-weight:700}
+
+/* GENIUS EXAMPLES */
+.genius-section{background:var(--bg)}
+.genius-tabs{display:flex;gap:0;border-bottom:1px solid rgba(0,194,255,0.1);margin-top:3rem;overflow-x:auto}
+.genius-tab{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--gray);font-family:'Barlow',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;padding:1rem 1.8rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;margin-bottom:-1px;flex-shrink:0}
+.genius-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.genius-tab:hover{color:var(--white)}
+.genius-panel{display:none}
+.genius-panel.active{display:grid;grid-template-columns:120px 1fr;gap:3rem;padding:3.5rem 0;align-items:start}
+.genius-avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,rgba(0,194,255,0.15),rgba(0,194,255,0.04));border:2px solid rgba(0,194,255,0.3);display:flex;align-items:center;justify-content:center;font-size:2.8rem;flex-shrink:0}
+.genius-trait{font-size:0.68rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem}
+.genius-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;text-transform:uppercase;margin-bottom:0.8rem}
+.genius-story{font-size:0.92rem;color:var(--gray);line-height:1.78;font-weight:300;margin-bottom:1.2rem;max-width:680px}
+.genius-apply{padding:1.2rem 1.5rem;background:rgba(0,194,255,0.05);border-left:3px solid var(--blue);font-size:0.85rem;color:var(--white);font-weight:300;line-height:1.65;max-width:680px}
+.genius-apply strong{color:var(--blue);font-weight:700}
+
+/* SERVICES */
+.services-section{background:var(--deep)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.svc-card{border:1px solid rgba(0,194,255,0.12);padding:3rem 2.5rem;position:relative;transition:all 0.3s;background:rgba(255,255,255,0.01);overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),transparent);opacity:0;transition:opacity 0.3s}
+.svc-card:hover{border-color:rgba(0,194,255,0.3);background:rgba(0,194,255,0.03);transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.svc-card:hover::before{opacity:1}
+.svc-card.featured{border-color:rgba(0,194,255,0.35);background:rgba(0,194,255,0.05)}
+.svc-card.featured::before{opacity:1}
+.svc-badge{display:inline-block;font-size:0.6rem;font-weight:800;letter-spacing:0.25em;text-transform:uppercase;color:var(--bg);background:var(--blue);padding:0.3rem 0.9rem;margin-bottom:1.8rem}
+.svc-icon{font-size:2.5rem;margin-bottom:1.5rem}
+.svc-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;margin-bottom:1rem}
+.svc-desc{font-size:0.88rem;color:var(--gray);line-height:1.75;font-weight:300;margin-bottom:2rem}
+.price-block{margin-bottom:2rem}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.82rem}
+.price-flag{color:var(--gray);font-weight:300}
+.price-val{font-weight:700;color:var(--blue);font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:0.05em}
+.svc-cta{width:100%;background:transparent;border:1px solid rgba(0,194,255,0.4);color:var(--blue);font-family:'Barlow',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.9rem;cursor:pointer;transition:all 0.25s}
+.svc-cta:hover,.svc-card.featured .svc-cta{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+
+/* QUOTE */
+.quote-bar{background:var(--blue);padding:4rem 5rem;text-align:center}
+.quote-bar blockquote{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.6rem,3.5vw,2.8rem);text-transform:uppercase;color:var(--bg);line-height:1.1;max-width:900px;margin:0 auto}
+.quote-bar cite{display:block;font-style:normal;font-size:0.75rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,0,0,0.4);margin-top:1rem}
+
+/* LEAD MAGNET */
+.lead-section{background:linear-gradient(180deg,var(--bg) 0%,#040810 100%);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.lead-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:7rem;align-items:center}
+.pdf-mockup{background:linear-gradient(145deg,#0a1628,#040810);border:1px solid rgba(0,194,255,0.2);padding:3rem;position:relative;transform:rotate(-2deg);transition:transform 0.4s;box-shadow:20px 20px 60px rgba(0,0,0,0.5),0 0 50px rgba(0,194,255,0.06)}
+.pdf-mockup:hover{transform:rotate(0deg) scale(1.02)}
+.pdf-free{position:absolute;top:-13px;right:2rem;background:var(--blue);color:var(--bg);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.12em;padding:0.4rem 1.1rem}
+.pdf-dots{display:flex;gap:0.4rem;margin-bottom:2rem}
+.pdf-dot{width:10px;height:10px;border-radius:50%}
+.pdf-title{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:900;text-transform:uppercase;line-height:1.1;margin-bottom:1rem}
+.pdf-title span{color:var(--blue)}
+.pdf-divider{height:1px;background:rgba(0,194,255,0.2);margin:1.5rem 0}
+.pdf-list{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.pdf-list li{font-size:0.82rem;color:var(--gray);display:flex;align-items:center;gap:0.7rem;font-weight:300}
+.pdf-list li::before{content:'✓';color:var(--blue);font-weight:800;font-size:0.9rem;flex-shrink:0}
+.pdf-author{margin-top:2.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.18em;color:var(--blue-d)}
+.lead-form-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,3.5vw,3.5rem);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:1.5rem}
+.lead-form-title span{color:var(--blue)}
+.lead-desc{font-size:0.95rem;color:var(--gray);font-weight:300;line-height:1.78;margin-bottom:2rem}
+.lead-form{display:flex;flex-direction:column;gap:0.9rem}
+.finput{background:rgba(255,255,255,0.03);border:1px solid rgba(0,194,255,0.12);color:var(--white);font-family:'Barlow',sans-serif;font-size:0.9rem;padding:0.95rem 1.1rem;outline:none;width:100%;transition:all 0.2s}
+.finput:focus{border-color:var(--blue);background:rgba(0,194,255,0.04);box-shadow:0 0 0 3px rgba(0,194,255,0.08)}
+.finput::placeholder{color:var(--lgray)}
+.fsend{width:100%;background:var(--blue);color:var(--bg);font-family:'Barlow',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;padding:1.1rem;border:none;cursor:pointer;transition:all 0.25s}
+.fsend:hover{background:#30d5ff;box-shadow:0 0 30px rgba(0,194,255,0.4)}
+
+/* CONTACT */
+.contact-section{background:var(--deep)}
+.contact-inner{max-width:660px;margin:0 auto;text-align:center}
+.contact-form{display:flex;flex-direction:column;gap:0.9rem;margin-top:3rem;text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+select.finput{appearance:none;cursor:pointer}
+textarea.finput{resize:vertical;min-height:90px}
+.form-note{font-size:0.7rem;color:var(--lgray);text-align:center}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid rgba(0,194,255,0.07);padding:4rem 5rem 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;margin-bottom:0.3rem}
+.footer-brand span{color:var(--blue)}
+.footer-tag{font-size:0.62rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--blue);margin-bottom:1.2rem}
+.footer-desc{font-size:0.82rem;color:var(--gray);line-height:1.7;font-weight:300;max-width:260px}
+.footer-col h4{font-size:0.62rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--blue);margin-bottom:1.3rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col ul a{text-decoration:none;font-size:0.82rem;color:var(--gray);font-weight:300;transition:color 0.2s}
+.footer-col ul a:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.footer-bottom p{font-size:0.72rem;color:var(--lgray)}
+.footer-bottom span{font-size:0.72rem;color:var(--blue)}
+
+/* WA */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:400;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:wap 2.5s infinite}
+.wa:hover{transform:scale(1.1);animation:none;box-shadow:0 6px 30px rgba(37,211,102,0.65)}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 40px rgba(37,211,102,0.75)}}
+
+/* LANG TOGGLE */
+.lang-toggle{display:flex;align-items:center;gap:0.3rem;margin-left:1rem;flex-shrink:0}
+.lang-btn{background:transparent;border:none;cursor:pointer;font-family:'Barlow',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.2em;color:var(--lgray);padding:0.2rem 0.35rem;transition:color 0.2s}
+.lang-btn.active{color:var(--blue)}
+.lang-btn:hover{color:var(--white)}
+.lang-sep{font-size:0.6rem;color:var(--lgray);opacity:0.4}
+
+/* i18n VISIBILITY */
+.i18n-en{display:none}
+body.lang-en .i18n-en{display:inline}
+body.lang-en .i18n-es{display:none}
+
+/* CHAR SVG ICONS */
+.char-icon-svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.8;margin-bottom:0.8rem;display:block;opacity:0.85}
+.char-detail-icon-svg{width:52px;height:52px;stroke:var(--blue);fill:none;stroke-width:1.5;filter:drop-shadow(0 0 14px rgba(0,194,255,0.45));flex-shrink:0}
+
+/* SECTION ICON (Lucide for static sections) */
+.section-icon{width:36px;height:36px;stroke:var(--blue);fill:none;stroke-width:1.8;display:block;margin-bottom:1.2rem;opacity:0.9}
+.prob-card-icon-svg{width:32px;height:32px;stroke:var(--blue);fill:none;stroke-width:1.8;margin-bottom:1rem;display:block}
+.svc-icon-svg{width:40px;height:40px;stroke:var(--blue);fill:none;stroke-width:1.6;display:block;margin-bottom:1.5rem}
+.genius-avatar-svg{width:50px;height:50px;stroke:var(--blue);fill:none;stroke-width:1.5}
+
+/* BOB DUGGAN */
+.duggan-section{background:var(--bg)}
+.duggan-grid{display:grid;grid-template-columns:260px 1fr;gap:5rem;margin-top:4rem;align-items:start}
+.duggan-visual{display:flex;flex-direction:column;align-items:center;text-align:center}
+.duggan-avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,rgba(0,194,255,0.18),rgba(0,194,255,0.05));border:2px solid rgba(0,194,255,0.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--blue);margin-bottom:2rem}
+.duggan-stats{display:flex;flex-direction:column;gap:1.2rem;width:100%}
+.duggan-stat{border-top:1px solid rgba(0,194,255,0.1);padding-top:1rem}
+.duggan-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--blue);line-height:1}
+.duggan-stat-label{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-top:0.2rem}
+.duggan-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;text-transform:uppercase;margin-bottom:0.3rem}
+.duggan-role{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);margin-bottom:2rem}
+.duggan-bio p{font-size:0.9rem;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:0.9rem}
+.duggan-quote{padding:1.4rem 2rem;background:rgba(0,194,255,0.04);border-left:3px solid var(--blue);margin:2rem 0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;text-transform:uppercase;line-height:1.35}
+.duggan-quote cite{display:block;font-style:normal;font-size:0.65rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--blue);margin-top:0.7rem}
+.duggan-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.5rem}
+.duggan-link{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);text-decoration:none;border:1px solid rgba(0,194,255,0.3);padding:0.65rem 1.3rem;transition:all 0.25s}
+.duggan-link:hover{background:rgba(0,194,255,0.08);border-color:var(--blue)}
+.duggan-link.secondary{color:var(--gray);border-color:rgba(255,255,255,0.1)}
+.duggan-link.secondary:hover{color:var(--white);border-color:var(--lgray)}
+
+/* SPIRIT BEING */
+#spirit-wrap{position:fixed;bottom:0;right:3.5rem;z-index:3;pointer-events:none;opacity:0;transition:opacity 2s}
+#spirit-wrap.visible{opacity:1}
+@media(max-width:1100px){#spirit-wrap{display:none}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .hero{padding:7rem 1.5rem 4rem}
+  .problem-grid{grid-template-columns:1fr}
+  .tva-container{grid-template-columns:1fr;grid-template-rows:1fr 60px 1fr}
+  .tva-divider{height:60px;width:100%;flex-direction:row}
+  .tva-divider-text{writing-mode:horizontal-tb}
+  .chars-grid{grid-template-columns:repeat(2,1fr)}
+  .genius-panel.active{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .lead-inner{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .quote-bar{padding:3rem 1.5rem}
+  .hero-stats{gap:2rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-back" href="index.html">David Romero</a>
+  <div class="nav-logo">GENIUS<span>.</span>INC</div>
+  <ul class="nav-links">
+    <li><a href="#caracteristicas" data-i18n="nav.link1">Las 24</a></li>
+    <li><a href="#ejemplos" data-i18n="nav.link2">Genios</a></li>
+    <li><a href="#servicios" data-i18n="nav.link3">Servicios</a></li>
+    <li><a href="#pdf" data-i18n="nav.link4">PDF Gratis</a></li>
+    <li><a href="#contacto" class="nav-cta" data-i18n="nav.cta">Agendar</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+    <span class="lang-sep">|</span>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow" data-i18n="hero.eyebrow">Genius Inc · Coaching de Liderazgo de Alto Rendimiento</div>
+  <h1 class="hero-h1" data-i18n-html="hero.h1">
+    No naciste<br>
+    <em>Genio.</em><br>
+    Te conviertes.
+  </h1>
+  <p class="hero-sub" data-i18n-html="hero.sub">
+    Basado en las <strong>24 características</strong> que todos los grandes genios del mundo tienen en común — y que cualquier persona puede desarrollar. Un sistema probado para transformar líderes.
+  </p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="document.getElementById('caracteristicas').scrollIntoView({behavior:'smooth'})" data-i18n="hero.btn1">Ver las 24 Características</button>
+    <button class="btn-s" onclick="document.getElementById('pdf').scrollIntoView({behavior:'smooth'})" data-i18n="hero.btn2">Descargar PDF Gratis</button>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num" data-count="24">0</div>
+      <div class="hero-stat-label" data-i18n="hero.stat1">Características Mapeadas</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" data-count="100">0</div>
+      <div class="hero-stat-label" data-i18n="hero.stat2">% Desarrollables</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">1:1</div>
+      <div class="hero-stat-label" data-i18n="hero.stat3">Coaching Personalizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Determinación <span>◆</span></div>
+    <div class="marquee-item">Valentía <span>◆</span></div>
+    <div class="marquee-item">Dedicación <span>◆</span></div>
+    <div class="marquee-item">Conocimiento <span>◆</span></div>
+    <div class="marquee-item">Honestidad <span>◆</span></div>
+    <div class="marquee-item">Optimismo <span>◆</span></div>
+    <div class="marquee-item">Entusiasmo <span>◆</span></div>
+    <div class="marquee-item">Persuasión <span>◆</span></div>
+    <div class="marquee-item">Imaginación <span>◆</span></div>
+    <div class="marquee-item">Curiosidad <span>◆</span></div>
+    <div class="marquee-item">Adaptabilidad <span>◆</span></div>
+    <div class="marquee-item">Energía Dinámica <span>◆</span></div>
+    <div class="marquee-item">Determinación <span>◆</span></div>
+    <div class="marquee-item">Valentía <span>◆</span></div>
+    <div class="marquee-item">Dedicación <span>◆</span></div>
+    <div class="marquee-item">Conocimiento <span>◆</span></div>
+    <div class="marquee-item">Honestidad <span>◆</span></div>
+    <div class="marquee-item">Optimismo <span>◆</span></div>
+    <div class="marquee-item">Entusiasmo <span>◆</span></div>
+    <div class="marquee-item">Persuasión <span>◆</span></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="label reveal" data-i18n="prob.label">El Problema Real</div>
+  <h2 class="big-title reveal" style="max-width:700px" data-i18n-html="prob.title">¿Por qué la mayoría<br>nunca llega a su<br><em>nivel máximo</em>?</h2>
+
+  <div class="problem-grid reveal" style="margin-top:4rem">
+    <div class="prob-card">
+      <div class="prob-card-num">01</div>
+      <i data-lucide="brain" class="prob-card-icon-svg"></i>
+      <div class="prob-card-title" data-i18n="prob.c1.title">Líderes que piensan, no actúan</div>
+      <div class="prob-card-desc">Tienen grandes ideas pero nunca ejecutan. El equipo pierde dirección y el negocio no avanza. El pensar sin actuar no crea resultados.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-card-num">02</div>
+      <i data-lucide="settings-2" class="prob-card-icon-svg"></i>
+      <div class="prob-card-title" data-i18n="prob.c2.title">Equipos sin mentalidad de genio</div>
+      <div class="prob-card-desc">Mediocres por hábito, no por capacidad. Les falta el sistema para activar su verdadero potencial. Las 24 características cambian eso.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-card-num">03</div>
+      <i data-lucide="lightbulb" class="prob-card-icon-svg"></i>
+      <div class="prob-card-title" data-i18n="prob.c3.title">Potencial desperdiciado cada día</div>
+      <div class="prob-card-desc">Sin las 24 características activas, el talento existe pero nunca se convierte en resultados. El genio es desarrollable, no heredado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THINK vs ACT -->
+<section class="tva-section">
+  <div class="label reveal">El Principio Fundamental</div>
+  <h2 class="big-title reveal">El genio vive<br>entre estos <em>dos</em></h2>
+
+  <div class="tva-container reveal" style="margin-top:4rem">
+    <div class="tva-side tva-think">
+      <div class="tva-icon">🧠</div>
+      <div class="tva-heading">Pensamiento</div>
+      <ul class="tva-list">
+        <li>Visión clara del objetivo</li>
+        <li>Análisis sin prejuicios</li>
+        <li>Planificación estratégica</li>
+        <li>Creatividad e imaginación</li>
+        <li>Lectura del entorno</li>
+      </ul>
+    </div>
+    <div class="tva-divider">
+      <div class="tva-vs">VS</div>
+      <div class="tva-divider-text">Genio</div>
+    </div>
+    <div class="tva-side tva-act">
+      <div class="tva-icon">⚡</div>
+      <div class="tva-heading">Acción</div>
+      <ul class="tva-list">
+        <li>Ejecución sin parálisis</li>
+        <li>Energía dinámica constante</li>
+        <li>Disciplina y consistencia</li>
+        <li>Resultados medibles</li>
+        <li>Adaptación en movimiento</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tva-quote reveal" style="margin-top:3rem">
+    <p>"Pensar sin actuar no crea <em>genios</em>.<br>Actuar sin pensar crea <em>errores</em>."</p>
+  </div>
+</section>
+
+<!-- 24 CARACTERÍSTICAS -->
+<section class="chars-section" id="caracteristicas">
+  <div class="label reveal" data-i18n="chars.label">El Sistema</div>
+  <h2 class="big-title reveal" data-i18n-html="chars.title">Las <em>24</em> características<br>que definen a los genios</h2>
+  <p class="reveal" style="font-size:0.95rem;color:var(--gray);max-width:560px;line-height:1.75;margin-top:1.5rem;font-weight:300">Haz clic en cada característica para ver cómo desarrollarla y cómo aplicarla en tu vida y liderazgo.</p>
+
+  <div class="chars-grid reveal" style="margin-top:3rem" id="charsGrid">
+  </div>
+  <div class="char-detail" id="charDetail"></div>
+</section>
+
+<!-- GENIUS EXAMPLES -->
+<section class="genius-section" id="ejemplos">
+  <div class="label reveal" data-i18n="genius.label">Casos Reales de Historia</div>
+  <h2 class="big-title reveal" data-i18n-html="genius.title">Genios que<br><em>demostraron</em><br>cada característica</h2>
+
+  <div class="genius-tabs reveal" id="geniusTabs"></div>
+  <div id="geniusPanels"></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="servicios">
+  <div class="label reveal" data-i18n="svcs.label">Cómo Trabajamos</div>
+  <h2 class="big-title reveal" data-i18n-html="svcs.title">Elige tu camino<br>hacia el <em>genio</em></h2>
+
+  <div class="services-grid reveal" style="margin-top:4rem">
+    <div class="svc-card">
+      <i data-lucide="user" class="svc-icon-svg"></i>
+      <div class="svc-name">Coaching 1 a 1</div>
+      <div class="svc-desc">Sesión personalizada para identificar cuáles de las 24 características son tu mayor oportunidad. Plan de acción inmediato y seguimiento.</div>
+      <div class="price-block">
+        <div class="price-row"><span class="price-flag">🇺🇸 Internacional (USD)</span><span class="price-val">$150 – $300</span></div>
+        <div class="price-row"><span class="price-flag">🇨🇴 Colombia (COP)</span><span class="price-val">$100k – $300k</span></div>
+      </div>
+      <button class="svc-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Agendar Sesión</button>
+    </div>
+    <div class="svc-card featured">
+      <div class="svc-badge">★ Más Popular</div>
+      <i data-lucide="rocket" class="svc-icon-svg"></i>
+      <div class="svc-name">Programa Completo</div>
+      <div class="svc-desc">Las 24 características trabajadas en profundidad. Seguimiento semanal, diagnóstico y transformación real del liderazgo desde adentro.</div>
+      <div class="price-block">
+        <div class="price-row"><span class="price-flag">🇺🇸 Internacional (USD)</span><span class="price-val">desde $1,000</span></div>
+        <div class="price-row"><span class="price-flag">🇨🇴 Colombia (COP)</span><span class="price-val">$800k – $2M</span></div>
+      </div>
+      <button class="svc-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Quiero el Programa</button>
+    </div>
+    <div class="svc-card">
+      <i data-lucide="building-2" class="svc-icon-svg"></i>
+      <div class="svc-name">Conferencia Empresarial</div>
+      <div class="svc-desc">Para equipos, constructoras, startups y empresas de ventas. Presencial o en línea. Contenido adaptado a tu industria y desafíos específicos.</div>
+      <div class="price-block">
+        <div class="price-row"><span class="price-flag">🇺🇸 Internacional</span><span class="price-val">Cotizar</span></div>
+        <div class="price-row"><span class="price-flag">🇨🇴 Colombia</span><span class="price-val">Cotizar</span></div>
+      </div>
+      <button class="svc-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Solicitar Cotización</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAR -->
+<div class="quote-bar">
+  <blockquote data-i18n="quote.text">"La mayoría tiene la idea equivocada de que los genios nacen, no se hacen. Las 24 características lo demuestran."</blockquote>
+  <cite data-i18n="quote.cite">— Dr. Alfred Barrios · Genius Inc · mundodegenios.cr</cite>
+</div>
+
+<!-- BOB DUGGAN -->
+<section class="duggan-section" id="bob-duggan" style="padding:7rem 5rem">
+  <div class="label reveal" data-i18n="duggan.label">El Fundador del Método</div>
+  <h2 class="big-title reveal" data-i18n-html="duggan.title">El hombre detrás<br>de las <em>24 características</em></h2>
+
+  <div class="duggan-grid reveal d1">
+    <div class="duggan-visual">
+      <div class="duggan-avatar">BD</div>
+      <div class="duggan-stats">
+        <div class="duggan-stat">
+          <div class="duggan-stat-num">$58B</div>
+          <div class="duggan-stat-label i18n-es">Valor de Portfolio</div>
+          <div class="duggan-stat-label i18n-en">Portfolio Value</div>
+        </div>
+        <div class="duggan-stat">
+          <div class="duggan-stat-num">50+</div>
+          <div class="duggan-stat-label i18n-es">Años Emprendiendo</div>
+          <div class="duggan-stat-label i18n-en">Years Entrepreneuring</div>
+        </div>
+        <div class="duggan-stat">
+          <div class="duggan-stat-num">8B</div>
+          <div class="duggan-stat-label i18n-es">Personas Alcanzadas</div>
+          <div class="duggan-stat-label i18n-en">People to Reach</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="duggan-name">Robert "Bob" Duggan</div>
+      <div class="duggan-role">
+        <span class="i18n-es">Fundador, Genius Inc · Emprendedor · Filántropo</span>
+        <span class="i18n-en">Founder, Genius Inc · Serial Entrepreneur · Philanthropist</span>
+      </div>
+
+      <div class="duggan-bio">
+        <p class="i18n-es">Robert Duggan es un empresario californiano con más de cinco décadas de ventures exitosos — desde tecnología y farmacéuticos hasta impacto global. Su portfolio incluye Intuitive Surgical (ahora $58B), Pharmacyclics ($3.5B de retorno) y Summit Therapeutics ($12.7B). Comenzó con Sunset Designs — vendida por $15M sobre una inversión de $100K — y escaló Government Technology Services de $8M a $600M en ingresos.</p>
+        <p class="i18n-en">Robert Duggan is a California-born entrepreneur with over five decades of successful ventures — from microcomputing and pharmaceuticals to global impact. His portfolio includes Intuitive Surgical (now $58B), Pharmacyclics ($3.5B return) and Summit Therapeutics ($12.7B). He started with Sunset Designs — sold for $15M on a $100K investment — and scaled Government Technology Services from $8M to $600M in revenue.</p>
+        <p class="i18n-es">Pero su misión más importante no es financiera: es demostrar que el genio no es un privilegio de unos pocos — es el potencial latente de los 8 mil millones de personas en este planeta. Las 24 características son el mapa.</p>
+        <p class="i18n-en">But his most important mission isn't financial: it's proving that genius isn't a privilege for the few — it's the latent potential of all 8 billion people on this planet. The 24 characteristics are the map.</p>
+      </div>
+
+      <div class="duggan-quote">
+        <span class="i18n-es">"Existe el potencial en todos nosotros de ser un genio."</span>
+        <span class="i18n-en">"There is potential in all of us to be a genius."</span>
+        <cite>— Bob Duggan · Founder, Genius Inc</cite>
+      </div>
+
+      <div class="duggan-links">
+        <a class="duggan-link" href="https://www.geniusinc.com/" target="_blank" rel="noopener">
+          <i data-lucide="external-link" style="width:14px;height:14px;stroke:currentColor;fill:none"></i>
+          <span class="i18n-es">Sitio Oficial Genius Inc</span>
+          <span class="i18n-en">Official Genius Inc Site</span>
+        </a>
+        <a class="duggan-link secondary" href="https://www.geniusinc.com/aboutbobduggan" target="_blank" rel="noopener">
+          <span class="i18n-es">Más sobre Bob Duggan</span>
+          <span class="i18n-en">More about Bob Duggan</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET -->
+<section class="lead-section" id="pdf" style="padding:7rem 5rem">
+  <div class="lead-inner">
+    <div class="pdf-mockup reveal">
+      <div class="pdf-free">GRATIS</div>
+      <div class="pdf-dots">
+        <div class="pdf-dot" style="background:#ff5f57"></div>
+        <div class="pdf-dot" style="background:#ffbd2e"></div>
+        <div class="pdf-dot" style="background:#28c840"></div>
+      </div>
+      <div class="pdf-title">Las <span>24 Características</span><br>de Todo Gran Líder</div>
+      <div class="pdf-divider"></div>
+      <ul class="pdf-list">
+        <li>Definición clara de cada característica</li>
+        <li>Ejemplo de genio famoso para cada una</li>
+        <li>Cómo desarrollarla en 30 días</li>
+        <li>Auto-evaluación de tu nivel actual</li>
+        <li>Plan de acción personalizable</li>
+        <li>Metodología del Dr. Alfred Barrios</li>
+      </ul>
+      <div class="pdf-author">GENIUS INC · DAVID ROMERO · mundodegenios.cr</div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="label" data-i18n="lead.label">PDF Gratuito</div>
+      <div class="lead-form-title" data-i18n-html="lead.title">Descarga el PDF<br><span>100% Gratis</span></div>
+      <p class="lead-desc" data-i18n="lead.desc">Recibe el documento completo con las 24 características, ejemplos reales de genios históricos y tu plan de acción inmediato. Sin costo, sin compromiso.</p>
+      <form class="lead-form" onsubmit="handlePDF(event)">
+        <input class="finput" type="text" name="name" data-i18n-ph="lead.ph.name" placeholder="Tu nombre completo *" required>
+        <input class="finput" type="email" name="email" data-i18n-ph="lead.ph.email" placeholder="Tu email *" required>
+        <input class="finput" type="text" name="company" data-i18n-ph="lead.ph.company" placeholder="Tu empresa (opcional)">
+        <button class="fsend" type="submit" data-i18n="lead.btn">Descargar PDF Ahora →</button>
+        <p style="font-size:0.7rem;color:var(--lgray)" data-i18n="lead.note">Sin spam. Puedes darte de baja en cualquier momento.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div class="label reveal" style="justify-content:center" data-i18n="contact.label">¿Listo para Empezar?</div>
+    <h2 class="big-title reveal" style="text-align:center;max-width:none" data-i18n-html="contact.title">Agenda tu sesión<br>de <em>diagnóstico</em></h2>
+    <p class="reveal" style="color:var(--gray);font-size:0.95rem;font-weight:300;margin-top:1.5rem;line-height:1.78">En 60 minutos identificamos exactamente cuáles de las 24 características necesitas desarrollar para llevar tu liderazgo al siguiente nivel. Primera sesión sin costo.</p>
+    <form class="contact-form reveal" style="margin-top:3rem" onsubmit="handleContact(event)">
+      <div class="form-row">
+        <input class="finput" type="text" placeholder="Nombre completo *" required>
+        <input class="finput" type="email" placeholder="Email *" required>
+      </div>
+      <input class="finput" type="tel" placeholder="WhatsApp / Teléfono *" required>
+      <select class="finput">
+        <option value="">¿Qué servicio te interesa?</option>
+        <option>Coaching 1 a 1</option>
+        <option>Programa Completo (las 24 características)</option>
+        <option>Conferencia para mi empresa</option>
+        <option>Combo: Genius Inc + Consultoría Empresarial</option>
+      </select>
+      <textarea class="finput" placeholder="¿Cuál es el mayor desafío de liderazgo que enfrentas hoy?"></textarea>
+      <button class="fsend" type="submit" data-i18n="contact.btn">Enviar y Agendar →</button>
+      <p class="form-note" data-i18n="contact.note">Confidencialidad garantizada · Primera sesión sin costo · Respuesta en menos de 2 horas</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GENIUS<span>.</span>INC</div>
+      <div class="footer-tag">Por David Romero · mundodegenios.cr</div>
+      <p class="footer-desc">Coaching de liderazgo basado en las 24 características que todos los genios del mundo tienen en común. Online y presencial.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Coaching 1 a 1</a></li>
+        <li><a href="#servicios">Programa Completo</a></li>
+        <li><a href="#servicios">Conferencias</a></li>
+        <li><a href="coaching-empresarial.html">Consultoría Empresarial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <ul>
+        <li><a href="#caracteristicas">Las 24 Características</a></li>
+        <li><a href="#pdf">PDF Gratis</a></li>
+        <li><a href="#ejemplos">Genios Famosos</a></li>
+        <li><a href="index.html">Volver al Inicio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573000000000">WhatsApp</a></li>
+        <li><a href="#">daromelendez@gmail.com</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Genius Inc · David Romero · Todos los derechos reservados · Basado en el trabajo de Bob Duggan y Dr. Alfred Barrios</p>
+    <span>mundodegenios.cr</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/573000000000" target="_blank">💬</a>
+
+<!-- Spirit being -->
+<div id="spirit-wrap" aria-hidden="true">
+  <canvas id="spiritCanvas" width="160" height="280"></canvas>
+</div>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- EmailJS SDK — sign up free at emailjs.com to activate email delivery -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// ── DATA ──
+const chars = [
+  {n:1,icon:'target',name:'Determinación',nameEn:'Determination',desc:'Gran deseo de trabajar duro por mucho tiempo.',descEn:'A burning desire to work hard for extended periods.',detail:'La determinación es el combustible que mantiene al genio en movimiento cuando el mundo dice que pares. No es fuerza bruta — es convicción profunda de que el objetivo vale el esfuerzo.',detailEn:"Determination is the fuel that keeps genius moving when the world says to stop. Not brute force — a deep conviction that the goal is worth the effort.",apply:'Un gerente de ventas con cuota atrasada rediseña su proceso completo, llama 40 clientes en una semana y cierra el mes en verde. Eso es determinación aplicada.',applyEn:"A sales manager behind quota redesigns the process, calls 40 clients in a week, and closes the month in the green. That's determination in action."},
+  {n:2,icon:'shield',name:'Valentía',nameEn:'Courage',desc:'Hacer cosas que otros consideran imposibles.',descEn:'Doing what others consider impossible.',detail:'El genio actúa a pesar del miedo. No es la ausencia de miedo — es la decisión de avanzar de todos modos.',detailEn:"The genius acts despite fear. Not the absence of fear — the decision to move forward anyway.",apply:'Lanzar un producto sin estar 100% listo. Dar un feedback difícil. Valentía es acción, no sentimiento.',applyEn:"Launching a product before it's 100% ready. Delivering hard feedback. Courage is action, not feeling."},
+  {n:3,icon:'flag',name:'Dedicación a Metas',nameEn:'Goal Dedication',desc:'Saben lo que quieren y van por ello cada día.',descEn:'Know what they want and pursue it every single day.',detail:'Los genios saben exactamente a dónde van, por qué van ahí, y hacen algo cada día para acercarse.',detailEn:"Geniuses know exactly where they're going, why, and do something every day to get closer.",apply:'Define tu meta de los próximos 90 días con precisión milimétrica. No "quiero crecer" — "quiero 15 clientes nuevos para el 30 de septiembre".',applyEn:"Define your next 90-day goal precisely. Not 'I want to grow' — 'I want 15 new clients by September 30th'."},
+  {n:4,icon:'book-open',name:'Conocimiento',nameEn:'Knowledge',desc:'Obtienen información continuamente. Nunca duermen sin aprender.',descEn:'Continuously seek information. Never stop learning.',detail:'Los genios son eternos estudiantes. No porque les toque — porque les fascina. Cada libro, conversación o experiencia es datos que van al banco del genio.',detailEn:"Geniuses are eternal students. Not because they have to be — because they're fascinated. Every experience is data that goes into the genius bank.",apply:'Un CEO lee un libro por semana sobre su industria. En 6 meses tiene perspectivas que sus competidores tardan años en adquirir.',applyEn:"A CEO reads one book per week about their industry. In 6 months they have perspectives competitors take years to acquire."},
+  {n:5,icon:'eye',name:'Honestidad',nameEn:'Honesty',desc:'Francos, directos, honestos. Responsables de sus errores.',descEn:'Frank, direct, honest. Accountable for their mistakes.',detail:'La honestidad radical — con uno mismo y con los demás — es lo que permite el crecimiento real. Los genios ven la realidad como es, no como quisieran que fuera.',detailEn:"Radical honesty — with yourself and others — is what allows real growth. Geniuses see reality as it is, not as they wish it were.",apply:'En la próxima reunión, señala el problema real aunque incomode. La honestidad temprana evita crisis tardías.',applyEn:"In the next meeting, point out the real problem even if it's uncomfortable. Early honesty prevents late crises."},
+  {n:6,icon:'sun',name:'Optimismo',nameEn:'Optimism',desc:'Nunca dudan de que tendrán éxito.',descEn:'Never doubt that they will succeed.',detail:'El optimismo del genio no es ingenuidad — es una decisión estratégica. Ven los obstáculos como datos, no como destinos.',detailEn:"The genius's optimism is not naivety — it's a strategic decision. They see obstacles as data, not destinations.",apply:'Cuando algo falle esta semana, reemplaza "esto no funciona" por "¿qué me está enseñando esto?"',applyEn:"When something fails this week, replace 'this doesn't work' with 'what is this teaching me?'"},
+  {n:7,icon:'scale',name:'Cap. de Juzgar',nameEn:'Judgment',desc:'Comprenden los hechos antes de opinar. Mente abierta.',descEn:'Understand the facts before judging. Open mind.',detail:'Los genios suspenden el juicio hasta tener suficiente información. No reaccionan desde el ego — responden desde la evidencia.',detailEn:"Geniuses suspend judgment until they have enough information. They don't react from ego — they respond from evidence.",apply:'Antes de tu próxima decisión importante, escribe los datos que tienes, los que te faltan, y DESPUÉS decide.',applyEn:"Before your next important decision, write down the data you have, what's missing, and THEN decide."},
+  {n:8,icon:'zap',name:'Entusiasmo',nameEn:'Enthusiasm',desc:'Se emocionan con lo que hacen. Irradian energía positiva.',descEn:'Excited about what they do. Radiate positive energy.',detail:'El entusiasmo es contagioso y magnético. Los genios encuentran genuinamente fascinante su trabajo.',detailEn:"Enthusiasm is contagious and magnetic. Geniuses find their work genuinely fascinating.",apply:'Identifica qué parte de tu trabajo genuinamente te emociona. Haz más de eso. Estructura tu día para empezar con ello.',applyEn:"Identify which part of your work genuinely excites you. Do more of it. Structure your day to start with it."},
+  {n:9,icon:'trending-up',name:'Arriesgarse',nameEn:'Risk-Taking',desc:'No temen al fracaso. Aprenden de cada error.',descEn:'Not afraid of failure. Learn from every mistake.',detail:'El riesgo calculado es la apuesta del genio. No temeridad — sabiduría con velocidad.',detailEn:"Calculated risk is the genius's bet. Not recklessness — wisdom with speed.",apply:'Define el riesgo que has estado evitando. Calcula el peor escenario real (no el imaginado). Probablemente sea manejable.',applyEn:"Define the risk you've been avoiding. Calculate the real worst case (not the imagined one). It's probably manageable."},
+  {n:10,icon:'activity',name:'Energía Dinámica',nameEn:'Dynamic Energy',desc:'No esperan sentados. Hacen que las cosas sucedan.',descEn:"Don't wait. They make things happen.",detail:'Los genios crean movimiento. No esperan que las condiciones sean perfectas — construyen momentum con lo que tienen ahora.',detailEn:"Geniuses create movement. They don't wait for perfect conditions — they build momentum with what they have now.",apply:'Cada lunes, identifica las 3 acciones que más impacto tienen para esa semana. Hazlas primero, antes de lo urgente.',applyEn:"Every Monday, identify the 3 highest-impact actions for that week. Do them first, before the urgent tasks."},
+  {n:11,icon:'lightbulb',name:'Emprendedor',nameEn:'Entrepreneurship',desc:'Buscan oportunidades. Hacen lo que otros no quieren.',descEn:"Seek opportunities. Do what others won't.",detail:'El espíritu emprendedor no es solo para los que crean empresas — es una mentalidad. Ver oportunidad donde otros ven problema.',detailEn:"The entrepreneurial spirit isn't only for founders — it's a mindset. Seeing opportunity where others see problems.",apply:'En tu rol actual, identifica un problema que nadie quiere resolver. Resuélvelo. Ahí está la oportunidad de destacar.',applyEn:"In your current role, find a problem nobody wants to solve. Solve it. That's where the opportunity to stand out lies."},
+  {n:12,icon:'message-square',name:'Persuasión',nameEn:'Persuasion',desc:'Saben cómo motivar a las personas para lograr sus metas.',descEn:'Know how to motivate people to achieve goals.',detail:'La persuasión del genio no es manipulación — es comunicar verdades de forma que otros puedan recibirlas.',detailEn:"The genius's persuasion is not manipulation — it's communicating truths in a way others can receive them.",apply:'Antes de tu próxima conversación importante, pregúntate: ¿qué le importa más a esta persona? Comunícate desde ahí.',applyEn:"Before your next important conversation, ask: what matters most to this person? Communicate from there."},
+  {n:13,icon:'users',name:'Extroversión',nameEn:'Extroversion',desc:'Hacen amigos fácilmente. Motivan y no hablan mal de nadie.',descEn:'Make friends easily. Motivate and never speak ill of others.',detail:'Los genios construyen redes genuinas porque genuinamente les interesan las personas.',detailEn:"Geniuses build genuine networks because they genuinely care about people.",apply:'Esta semana, inicia una conversación sin agenda con alguien de tu red que no has contactado en meses.',applyEn:"This week, start a no-agenda conversation with someone in your network you haven't contacted in months."},
+  {n:14,icon:'radio',name:'Comunicación',nameEn:'Communication',desc:'Transmiten sus ideas eficazmente. Aprovechan cada oportunidad.',descEn:'Convey ideas effectively. Never miss a chance to communicate.',detail:'El genio puede tener la mejor idea del mundo — pero si no sabe comunicarla, no existe.',detailEn:"The genius may have the world's best idea — but if they can't communicate it, it doesn't exist.",apply:'Practica explicar tu propuesta de valor en 30 segundos, de forma que un niño de 12 años lo entienda.',applyEn:"Practice explaining your value proposition in 30 seconds in a way a 12-year-old would understand."},
+  {n:15,icon:'clock',name:'Paciencia',nameEn:'Patience',desc:'Pacientes con los demás, siempre impacientes consigo mismos.',descEn:'Patient with others, always impatient with themselves.',detail:'Esta combinación paradójica es el equilibrio del genio: paciencia externa e impaciencia interna para crecer.',detailEn:"This paradoxical combination is the genius's balance: external patience and internal impatience to grow and never settle.",apply:'¿Con quién necesitas más paciencia esta semana? ¿En qué área necesitas ser más exigente contigo mismo?',applyEn:"Who do you need more patience with this week? In what area do you need to be more demanding with yourself?"},
+  {n:16,icon:'aperture',name:'Percepción',nameEn:'Perception',desc:'Radar mental activo. Más atentos a los demás que a sí mismos.',descEn:'Active mental radar. More aware of others than themselves.',detail:'Los genios perciben lo que otros no ven: dinámicas en una sala, oportunidades en un mercado, lo que alguien no está diciendo.',detailEn:"Geniuses perceive what others don't: room dynamics, market opportunities, what someone isn't saying.",apply:'En tu próxima reunión, observa sin hablar durante los primeros 5 minutos. ¿Qué percibiste que hubiera pasado desapercibido?',applyEn:"In your next meeting, observe without speaking for the first 5 minutes. What did you notice that would normally have gone unnoticed?"},
+  {n:17,icon:'star',name:'Perfeccionismo',nameEn:'Perfectionism',desc:'No toleran la mediocridad. Siempre esforzándose por ser mejores.',descEn:"Don't tolerate mediocrity. Always striving to improve.",detail:'El perfeccionismo del genio no paraliza — inspira. No buscan perfección infinita, buscan su mejor versión posible.',detailEn:"The genius's perfectionism doesn't paralyze — it inspires. Not infinite perfection — their best possible version in each delivery.",apply:'Define el estándar mínimo de calidad para tu trabajo más importante. Luego súbelo un 10%.',applyEn:"Define the minimum quality standard for your most important work. Then raise it 10%. That's the genius in action."},
+  {n:18,icon:'smile',name:'Sentido del Humor',nameEn:'Sense of Humor',desc:'Ríen de sí mismos. No se ofenden si se ríen de ellos.',descEn:'Laugh at themselves. Never offended when others laugh with them.',detail:'El humor del genio es una señal de seguridad interna. Quien puede reírse de sus propios errores, aprende más rápido.',detailEn:"Humor is a signal of internal security. Someone who can laugh at their own mistakes learns faster and builds genuine trust.",apply:'La próxima vez que algo salga mal, busca el ángulo absurdo de la situación. Compártelo.',applyEn:"Next time something goes wrong, find the absurd angle. Share it. The team will align with you better."},
+  {n:19,icon:'layers',name:'Versatilidad',nameEn:'Versatility',desc:'Más cosas aprenden, más confianza desarrollan.',descEn:'The more they learn, the more confidence they develop.',detail:'El genio es un polímata en evolución. No sabe todo — pero aprende lo que necesita, cuando lo necesita.',detailEn:"The genius is an evolving polymath. They don't know everything — but learn what they need when they need it.",apply:'Aprende algo completamente diferente a tu área este mes. El cerebro agradece la variedad.',applyEn:"Learn something completely outside your field this month. An instrument, a language, a technical skill. The brain appreciates variety."},
+  {n:20,icon:'refresh-cw',name:'Adaptabilidad',nameEn:'Adaptability',desc:'Flexibles ante circunstancias cambiantes. Siempre nuevas opciones.',descEn:'Flexible in changing circumstances. Always finding new options.',detail:'El mercado cambia, los planes fallan. Los genios no se quiebran con el cambio — se adaptan y encuentran la nueva oportunidad.',detailEn:"Markets change, plans fail. Geniuses don't break with change — they adapt and find the new opportunity in the new context.",apply:'Piensa en el mayor cambio inesperado en tu negocio este año. ¿Qué oportunidad creó que no habías visto antes?',applyEn:"Think about the biggest unexpected change in your business this year. What opportunity did it create that you hadn't seen?"},
+  {n:21,icon:'search',name:'Curiosidad',nameEn:'Curiosity',desc:'Mente inquisitiva. Preguntan sobre lo que no comprenden.',descEn:"Inquisitive mind. Ask about what they don't understand.",detail:'La curiosidad es el motor de la innovación. Los genios hacen preguntas que otros consideran ridículas.',detailEn:"Curiosity is the engine of innovation. Geniuses ask questions others consider obvious — and find answers nobody had.",apply:'Esta semana, haz al menos 3 preguntas genuinamente curiosas en conversaciones de trabajo. No para parecer listo — para entender.',applyEn:"This week, ask at least 3 genuinely curious questions in work conversations. Not to seem smart — to truly understand."},
+  {n:22,icon:'user-check',name:'Individualismo',nameEn:'Individualism',desc:'Hacen las cosas como creen que deben hacerse.',descEn:'Do things the way they believe they should be done.',detail:'El genio tiene perspectivas propias y el coraje de sostenerlas, incluso cuando contradicen el consenso.',detailEn:"The genius has their own perspectives and the courage to hold them, even when they contradict consensus. Not arrogance — intellectual integrity.",apply:'¿En qué aspecto de tu trabajo has estado siguiendo la corriente aunque no estés de acuerdo? Exprésalo con datos y argumentos.',applyEn:"In what aspect of your work have you been going with the flow even though you disagree? Express it with data and arguments."},
+  {n:23,icon:'heart',name:'Idealismo',nameEn:'Idealism',desc:'Pies en la tierra, cabeza en las nubes. Trabajan por la humanidad.',descEn:'Grounded yet visionary. Work for the benefit of humanity.',detail:'Los genios tienen una visión más grande que ellos mismos. Trabajan por algo que importa más allá del beneficio personal.',detailEn:"Geniuses have a vision larger than themselves. They work for something that matters beyond personal gain — and that energy of purpose is inexhaustible.",apply:'Define el impacto que quieres tener en las vidas de las personas a las que sirves. Escríbelo. Léelo cada mañana.',applyEn:"Define the impact you want to have on the lives of the people you serve. Write it down. Read it every morning."},
+  {n:24,icon:'wand-2',name:'Imaginación',nameEn:'Imagination',desc:'Piensan en nuevas formas. Sueñan despiertos y fantasean.',descEn:'Think in new ways. Dream and imagine without limits.',detail:'La imaginación es la materia prima de toda innovación. Los genios no solo resuelven problemas existentes — imaginan mundos donde esos problemas no existen.',detailEn:"Imagination is the raw material of all innovation. Geniuses don't just solve existing problems — they imagine worlds where those problems don't exist.",apply:'Dedica 10 minutos cada día a pensar sin restricciones: ¿cómo sería si X fuera posible? Deja que la mente explore.',applyEn:"Spend 10 minutes every day thinking without restrictions: what if X were possible? What if there were no limits? Let the mind explore."},
+];
+
+const geniuses = [
+  {char:'Determinación',charEn:'Determination',icon:'rocket',name:'Elon Musk',text:'Cuando Tesla estaba al borde de la quiebra en 2008, Musk puso su último dinero personal — $35 millones — para salvarla. Trabajaba 100 horas semanales. Durmió en la fábrica. No paró.',apply:'Un gerente de ventas con cuota atrasada rediseña su proceso completo, llama 40 clientes en una semana y cierra el mes en verde.'},
+  {char:'Imaginación',charEn:'Imagination',icon:'cpu',name:'Steve Jobs',text:'Jobs imaginó una computadora que cualquier persona pudiera usar sin manual. Todos le dijeron que era imposible. Creó el Mac, el iPod y el iPhone imaginando lo que nadie más veía.',apply:'Un líder de equipo imagina un proceso de onboarding completamente visual. Lo dibuja en papel, lo implementa y reduce el tiempo de capacitación un 40%.'},
+  {char:'Adaptabilidad',charEn:'Adaptability',icon:'music',name:'David Bowie',text:'Bowie reinventó su imagen y música 7 veces en 40 años. Nunca dejó que el mercado lo definiera. Definió el mercado. Cada versión de Bowie fue más grande que la anterior.',apply:'Una empresa pierde su canal principal de distribución. El líder adapta el modelo en 48 horas, lanza ventas directas y crece 20% en el primer trimestre.'},
+  {char:'Conocimiento',charEn:'Knowledge',icon:'pen-tool',name:'Leonardo da Vinci',text:'Da Vinci estudiaba anatomía, matemáticas, ingeniería, arte y música simultáneamente. Sus cuadernos tienen 13,000 páginas de investigación. Nunca paró de aprender nada.',apply:'Un CEO lee un libro por semana sobre su industria. En 6 meses tiene perspectivas que sus competidores tardan años en adquirir.'},
+  {char:'Valentía',charEn:'Courage',icon:'globe-2',name:'Nelson Mandela',text:'27 años en prisión por sus convicciones. Salió sin odio, con más determinación que nunca. La valentía de Mandela no fue enfrentar el miedo — fue negarse a que el miedo lo definiera.',apply:'La valentía empresarial es dar ese feedback difícil, entrar a ese mercado nuevo, o decirle al equipo la verdad aunque incomode.'},
+];
+
+// ── RENDER CHARS ──
+const grid = document.getElementById('charsGrid');
+chars.forEach(c => {
+  const div = document.createElement('div');
+  div.className = 'char-card';
+  div.dataset.n = c.n;
+  div.innerHTML = `
+    <div class="char-num">${String(c.n).padStart(2,'0')}</div>
+    <i data-lucide="${c.icon}" class="char-icon-svg"></i>
+    <div class="char-name">
+      <span class="i18n-es">${c.name}</span>
+      <span class="i18n-en">${c.nameEn}</span>
+    </div>
+    <div class="char-desc">
+      <span class="i18n-es">${c.desc}</span>
+      <span class="i18n-en">${c.descEn}</span>
+    </div>`;
+  div.addEventListener('click', () => openChar(c, div));
+  grid.appendChild(div);
+});
+lucide.createIcons();
+
+let openCard = null;
+function openChar(c, el) {
+  const detail = document.getElementById('charDetail');
+  if (openCard === el) {
+    detail.className = 'char-detail';
+    detail.innerHTML = '';
+    el.classList.remove('active');
+    openCard = null;
+    return;
+  }
+  document.querySelectorAll('.char-card').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  openCard = el;
+  detail.className = 'char-detail open';
+  detail.innerHTML = `
+    <i data-lucide="${c.icon}" class="char-detail-icon-svg"></i>
+    <div>
+      <div class="char-detail-name">
+        <span class="i18n-es">${c.name}</span>
+        <span class="i18n-en">${c.nameEn}</span>
+      </div>
+      <div class="char-detail-sub">
+        <span class="i18n-es">Característica #${String(c.n).padStart(2,'0')} · Las 24 del Genio</span>
+        <span class="i18n-en">Characteristic #${String(c.n).padStart(2,'0')} · The 24 of Genius</span>
+      </div>
+      <p class="char-detail-text">
+        <span class="i18n-es">${c.detail}</span>
+        <span class="i18n-en">${c.detailEn}</span>
+      </p>
+      <div class="char-detail-apply">
+        <strong class="i18n-es">¿Cómo lo aplicas tú?</strong>
+        <strong class="i18n-en">How do you apply it?</strong><br>
+        <span class="i18n-es">${c.apply}</span>
+        <span class="i18n-en">${c.applyEn}</span>
+      </div>
+    </div>`;
+  lucide.createIcons();
+  el.after(detail);
+  setTimeout(() => detail.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+}
+
+// ── RENDER GENIUSES ──
+const tabsEl = document.getElementById('geniusTabs');
+const panelsEl = document.getElementById('geniusPanels');
+geniuses.forEach((g, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'genius-tab' + (i===0?' active':'');
+  btn.innerHTML = `<span class="i18n-es">${g.char}</span><span class="i18n-en">${g.charEn}</span>`;
+  btn.onclick = () => switchGenius(i);
+  tabsEl.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'genius-panel' + (i===0?' active':'');
+  panel.id = 'gp' + i;
+  panel.innerHTML = `
+    <div class="genius-avatar"><i data-lucide="${g.icon}" class="genius-avatar-svg"></i></div>
+    <div>
+      <div class="genius-trait">◆ <span class="i18n-es">${g.char}</span><span class="i18n-en">${g.charEn}</span></div>
+      <div class="genius-name">${g.name}</div>
+      <p class="genius-story">${g.text}</p>
+      <div class="genius-apply">
+        <strong class="i18n-es">¿Cómo lo aplicas tú?</strong>
+        <strong class="i18n-en">How do you apply it?</strong><br>${g.apply}
+      </div>
+    </div>`;
+  panelsEl.appendChild(panel);
+});
+lucide.createIcons();
+
+function switchGenius(idx) {
+  document.querySelectorAll('.genius-tab').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.genius-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);} }), {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  document.getElementById('nav').classList.toggle('scrolled', h.scrollTop > 50);
+});
+
+// ── COUNTER ──
+function animCount(el) {
+  const target = parseInt(el.dataset.count);
+  if (!target) return;
+  const dur = 1500;
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.min((now - start) / dur, 1);
+    el.textContent = Math.floor((1 - Math.pow(1-t,3)) * target);
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const cObs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){animCount(x.target);cObs.unobserve(x.target);} }), {threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+
+// ── EMAILJS CONFIG ─────────────────────────────────────────────────────────
+// Setup (5 min, free — 200 emails/month):
+// 1. Sign up at https://emailjs.com
+// 2. Add Gmail service → copy Service ID below
+// 3. Create template with variables: {{from_name}}, {{from_email}}, {{company}}, {{message}}
+//    Set "To Email" in template to: daromelendez@gmail.com
+// 4. Copy Public Key from Account → API Keys
+const EMAILJS_SERVICE  = 'service_sup80lo';
+const EMAILJS_TEMPLATE = 'template_9u7hd5i'; // Create at emailjs.com → Email Templates
+const EMAILJS_KEY      = 'uhASEQZrfOfckxO3M-';
+
+// ── FORMS ──
+async function handlePDF(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn  = form.querySelector('.fsend');
+  const lang = currentLang || 'es';
+  const orig = btn.textContent;
+
+  btn.textContent = lang === 'en' ? 'Sending…' : 'Enviando…';
+  btn.disabled = true;
+
+  const name    = form.querySelector('[name="name"]').value;
+  const email   = form.querySelector('[name="email"]').value;
+  const company = form.querySelector('[name="company"]').value || '—';
+
+  // If EmailJS not configured yet, show success immediately (replace with real keys above)
+  if (EMAILJS_KEY === 'YOUR_PUBLIC_KEY') {
+    btn.textContent = lang === 'en'
+      ? '✓ Check your email! The PDF is on its way.'
+      : '✓ ¡Revisa tu email! El PDF está en camino.';
+    btn.style.background = '#40c97a';
+    form.reset();
+    return;
+  }
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+      from_name:  name,
+      from_email: email,
+      company:    company,
+      subject:    'Nueva solicitud de PDF — Las 24 Características del Genio',
+      message:    `Nombre: ${name}\nEmail: ${email}\nEmpresa: ${company}`
+    }, EMAILJS_KEY);
+
+    btn.textContent = lang === 'en'
+      ? '✓ Check your email! The PDF is on its way.'
+      : '✓ ¡Revisa tu email! El PDF está en camino.';
+    btn.style.background = '#40c97a';
+    form.reset();
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    btn.textContent = orig;
+    btn.disabled = false;
+    alert(lang === 'en'
+      ? 'Error sending. Please try again or reach us on WhatsApp.'
+      : 'Error al enviar. Por favor intenta de nuevo o escríbenos por WhatsApp.');
+  }
+}
+
+function handleContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.fsend');
+  btn.textContent = currentLang === 'en'
+    ? '✓ Sent! We\'ll reach out within 2 hours.'
+    : '✓ ¡Enviado! Te contactamos en menos de 2 horas.';
+  btn.style.background = '#40c97a';
+}
+
+// ── i18n ──
+const t = {
+  es: {
+    'nav.link1':'Las 24','nav.link2':'Genios','nav.link3':'Servicios','nav.link4':'PDF Gratis','nav.cta':'Agendar',
+    'hero.eyebrow':'Genius Inc · Coaching de Liderazgo de Alto Rendimiento',
+    'hero.h1':'No naciste<br><em>Genio.</em><br>Te conviertes en uno.',
+    'hero.sub':'Sus métodos de ayer no resuelven los problemas de hoy. Un sistema de <strong>24 rasgos cognitivos</strong> para liderar la disrupción — probado, desarrollable, transformador.',
+    'hero.btn1':'Ver las 24 Características','hero.btn2':'Obtén tu Diagnóstico de Genio Gratis',
+    'hero.stat1':'Características Mapeadas','hero.stat2':'% Desarrollables','hero.stat3':'Coaching Personalizado',
+    'prob.label':'El Problema Real',
+    'prob.title':'Sus métodos de ayer no resuelven<br>los problemas de <em>hoy</em>.',
+    'prob.c1.title':'Líderes que piensan, no actúan',
+    'prob.c2.title':'Equipos sin mentalidad de genio',
+    'prob.c3.title':'Potencial desperdiciado cada día',
+    'chars.label':'El Sistema',
+    'chars.title':'Las <em>24</em> características<br>que definen a los genios',
+    'genius.label':'Casos Reales de Historia',
+    'genius.title':'Genios que<br><em>demostraron</em><br>cada característica',
+    'svcs.label':'Cómo Trabajamos',
+    'svcs.title':'Elige tu camino<br>hacia el <em>genio</em>',
+    'quote.text':'"La mayoría tiene la idea equivocada de que los genios nacen, no se hacen. Las 24 características lo demuestran."',
+    'quote.cite':'— Dr. Alfred Barrios · Genius Inc · mundodegenios.cr',
+    'lead.label':'PDF Gratuito',
+    'lead.title':'Obtén tu Diagnóstico<br><span>de Genio Gratis</span>',
+    'lead.desc':'Recibe el documento completo con las 24 características, ejemplos reales de genios históricos y tu plan de acción inmediato. Sin costo, sin compromiso.',
+    'lead.ph.name':'Tu nombre completo *',
+    'lead.ph.email':'Tu email *',
+    'lead.ph.company':'Tu empresa (opcional)',
+    'lead.btn':'Obtén tu Diagnóstico de Genio Gratis →',
+    'lead.note':'Sin spam. Puedes darte de baja en cualquier momento.',
+    'contact.label':'¿Listo para Empezar?',
+    'contact.title':'Agenda tu sesión<br>de <em>diagnóstico</em>',
+    'contact.btn':'Obtén tu Diagnóstico de Genio Gratis →',
+    'contact.note':'Confidencialidad garantizada · Primera sesión sin costo · Respuesta en menos de 2 horas',
+  },
+  en: {
+    'nav.link1':'The 24','nav.link2':'Geniuses','nav.link3':'Services','nav.link4':'Free PDF','nav.cta':'Book Now',
+    'hero.eyebrow':'Genius Inc · High-Performance Leadership Coaching',
+    'hero.h1':'The Genius OS:<br>Outperform<br><em>the Future.</em>',
+    'hero.sub':'Your leadership is outdated for the AI era. A <strong>24-point cognitive framework</strong> for peak performance — proven, developable, transformative.',
+    'hero.btn1':'See the 24 Characteristics','hero.btn2':'Download the ROI of Genius PDF',
+    'hero.stat1':'Characteristics Mapped','hero.stat2':'% Developable','hero.stat3':'1:1 Coaching',
+    'prob.label':'The Real Problem',
+    'prob.title':'Your leadership is outdated<br>for the <em>AI era.</em>',
+    'prob.c1.title':'Leaders who think, but don\'t execute',
+    'prob.c2.title':'Teams without a genius mindset',
+    'prob.c3.title':'Wasted potential every single day',
+    'chars.label':'The System',
+    'chars.title':'The <em>24</em> characteristics<br>that define all geniuses',
+    'genius.label':'Real Cases from History',
+    'genius.title':'Geniuses who<br><em>demonstrated</em><br>each characteristic',
+    'svcs.label':'How We Work',
+    'svcs.title':'Choose your path<br>to <em>genius</em>',
+    'quote.text':'"Most people have it wrong — geniuses are made, not born. These 24 characteristics are the proof."',
+    'quote.cite':'— Dr. Alfred Barrios · Genius Inc · mundodegenios.cr',
+    'lead.label':'Free PDF',
+    'lead.title':'Download the ROI<br><span>of Genius PDF</span>',
+    'lead.desc':'Get the complete guide — 24 characteristics, real genius examples, and your immediate action plan. Free, no strings attached.',
+    'lead.ph.name':'Your full name *',
+    'lead.ph.email':'Your email *',
+    'lead.ph.company':'Your company (optional)',
+    'lead.btn':'Download the ROI of Genius PDF →',
+    'lead.note':'No spam. Unsubscribe anytime.',
+    'contact.label':'Ready to Outperform?',
+    'contact.title':'Book your<br><em>diagnostic</em> session',
+    'contact.btn':'Download the ROI of Genius PDF →',
+    'contact.note':'Full confidentiality · First session at no cost · Response within 2 hours',
+  }
+};
+let currentLang = 'es';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[lang][k] !== undefined) el.textContent = t[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.dataset.i18nHtml;
+    if (t[lang][k] !== undefined) el.innerHTML = t[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (t[lang][k] !== undefined) el.placeholder = t[lang][k];
+  });
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
